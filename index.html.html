@@ -1,0 +1,2387 @@
+<!DOCTYPE html>
+<!-- STHE Design Suite v7.1 - Build 2026-05-08 -->
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>STHE Design Suite — CHPE4412</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#080d18;--surface:#0e1623;--card:#121d2f;--card2:#172236;--border:#1d2e47;--border2:#253a57;
+  --cyan:#00e5ff;--cyan2:#00b4d8;--gold:#ffd60a;--gold2:#ffaa00;
+  --mag:#c77dff;--mag2:#9d4edd;--green:#06d6a0;--green2:#05b386;
+  --red:#ef233c;--blue:#4361ee;--orange:#ff6b35;
+  --text:#e2e8f0;--text2:#8fa8c0;--text3:#3d5470;--muted:#4a6080;--magenta:#c77dff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:400;min-height:100vh;padding-bottom:80px}
+body::before{content:'';position:fixed;inset:0;z-index:0;
+  background-image:linear-gradient(rgba(0,229,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.025) 1px,transparent 1px);
+  background-size:50px 50px;pointer-events:none;}
+.wrap{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:0 20px}
+
+/* ── HERO ── */
+.hero{text-align:center;padding:44px 0 36px}
+.uni-badge{display:inline-flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--border2);border-radius:20px;padding:6px 16px;font-family:'Fira Code',monospace;font-size:.68rem;color:var(--text2);margin-bottom:22px}
+.uni-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-title{font-size:2.3rem;font-weight:700;letter-spacing:-1px;line-height:1.15;margin-bottom:10px}
+.hero-title .c1{color:var(--cyan)}.hero-title .c2{color:var(--text)}.hero-title .c3{color:var(--mag)}
+.hero-sub{font-family:'Fira Code',monospace;font-size:.75rem;color:var(--text3);letter-spacing:.5px;margin-bottom:26px}
+.info-row{display:inline-flex;background:var(--card2);border:1px solid var(--border2);border-radius:14px;overflow:hidden;font-family:'Fira Code',monospace;font-size:.72rem}
+.info-cell{padding:10px 18px;display:flex;flex-direction:column;gap:3px}
+.info-cell+.info-cell{border-left:1px solid var(--border2)}
+.info-lbl{font-size:.52rem;letter-spacing:2px;color:var(--text3);text-transform:uppercase}
+.info-val{font-weight:600}.info-val.c{color:var(--cyan)}.info-val.g{color:var(--gold)}.info-val.m{color:var(--mag)}
+
+/* ── SECTION LABEL ── */
+.slabel{font-family:'Fira Code',monospace;font-size:.62rem;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.slabel::after{content:'';flex:1;height:1px;background:var(--border)}
+.slabel.gold{color:var(--gold)}.slabel.mag{color:var(--mag)}.slabel.green{color:var(--green)}.slabel.muted{color:var(--text3)}
+
+/* ── PRESETS ── */
+.preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.preset-btn{padding:7px 14px;border-radius:8px;border:1px solid var(--border2);background:var(--card2);cursor:pointer;font-family:'Fira Code',monospace;font-size:.68rem;color:var(--text2);transition:all .2s}
+.preset-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(255,214,10,.06)}
+.preset-btn.active{border-color:var(--gold);color:var(--gold);background:rgba(255,214,10,.1)}
+
+/* ── UNIT TOGGLE ── */
+.unit-toggle{display:inline-flex;background:var(--card2);border:1px solid var(--border2);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.unit-btn{padding:7px 18px;border:none;background:transparent;cursor:pointer;font-family:'Fira Code',monospace;font-size:.7rem;color:var(--text3);transition:all .2s}
+.unit-btn.active{background:rgba(0,229,255,.12);color:var(--cyan)}
+
+/* ── METHOD BTNS ── */
+.method-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.m-btn{padding:14px;border-radius:12px;border:1.5px solid var(--border2);background:var(--card);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;color:var(--text2);transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.m-btn:hover{border-color:var(--cyan);color:var(--text)}
+.m-btn.ak{border-color:var(--cyan);background:rgba(0,229,255,.08);color:var(--cyan);box-shadow:0 0 20px rgba(0,229,255,.1)}
+.m-btn.ad{border-color:var(--green);background:rgba(6,214,160,.08);color:var(--green);box-shadow:0 0 20px rgba(6,214,160,.1)}
+.mdot{width:8px;height:8px;border-radius:50%}
+.mdot.k{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}.mdot.d{background:var(--green);box-shadow:0 0 8px var(--green)}
+
+/* ── INPUT CARD ── */
+.icard{background:var(--card);border:1.5px solid var(--border2);border-radius:16px;padding:20px;margin-bottom:14px;transition:border-color .2s;overflow:hidden;box-sizing:border-box}
+.icard.cg{border-color:rgba(0,229,255,.3);box-shadow:0 0 20px rgba(0,229,255,.05)}
+.icard.gg{border-color:rgba(6,214,160,.25)}.icard.gold{border-color:rgba(255,214,10,.2)}.icard.mg{border-color:rgba(199,125,255,.25)}
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ig.t3{grid-template-columns:1fr 1fr 1fr}.ig.s1{grid-template-columns:1fr}
+.iw{display:flex;flex-direction:column;gap:5px}
+.iw label{font-family:'Fira Code',monospace;font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase}
+.iw label.lc{color:var(--cyan)}.iw label.lg{color:var(--gold)}.iw label.lm{color:var(--mag)}.iw label.ld{color:var(--text3)}
+.iw input,.iw select{background:var(--card2);border:1px solid var(--border2);border-radius:10px;color:var(--text);padding:10px 12px;font-family:'Fira Code',monospace;font-size:.8rem;outline:none;transition:all .2s;width:100%;-webkit-appearance:none}
+.iw-unit input{width:auto!important;flex:1}
+.iw input:focus{border-color:var(--cyan);background:rgba(0,229,255,.04);box-shadow:0 0 0 3px rgba(0,229,255,.08)}
+.iw select:focus{border-color:var(--mag)}.iw select option{background:var(--surface)}
+
+.formula-box{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-family:'Fira Code',monospace;font-size:.75rem;color:var(--text2);margin-top:12px;line-height:1.7}
+.fc{color:var(--cyan);font-weight:500}.fg{color:var(--gold)}.fm{color:var(--mag)}.fgr{color:var(--green)}
+
+/* ── BUTTONS ── */
+.btn-main{width:100%;padding:16px;border-radius:12px;cursor:pointer;font-family:'Fira Code',monospace;font-size:.9rem;font-weight:600;transition:all .25s;position:relative;overflow:hidden;letter-spacing:.5px}
+.btn-main::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);transform:translateX(-100%);transition:transform .5s}
+.btn-main:hover::before{transform:translateX(100%)}.btn-main:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+/* Calculate — solid cyan-to-blue gradient, black text, bold */
+.bc{background:linear-gradient(90deg,#00e5ff,#4d8ef0);color:#000;border:none;font-size:1rem;font-weight:700}
+/* Compare — dark card with cyan border only */
+.bd{background:var(--card);color:var(--cyan);border:1.5px solid var(--cyan)}
+.bd:hover{background:rgba(0,229,255,.08)}
+/* Optimizer — dark card with muted border */
+.bo{background:var(--card);color:var(--text2);border:1.5px solid var(--border2)}
+.bo:hover{background:var(--card2);color:var(--text);border-color:var(--text3)}
+/* Light theme overrides */
+body.light .bc{background:linear-gradient(90deg,#0969da,#6639ba);color:#fff}
+body.light .bd{background:#fff;color:#0969da;border-color:#0969da}
+body.light .bd:hover{background:rgba(9,105,218,.06)}
+body.light .bo{background:#fff;color:#636c76;border-color:#d0d7de}
+body.light .bo:hover{background:#f6f8fa;color:#1f2328}
+.btn-gap{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+
+/* ── RESULTS ── */
+.rw{display:none}.rw.show{display:block}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);margin:24px 0}
+
+/* STATUS */
+.srow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.sbadge{display:inline-flex;align-items:center;gap:5px;padding:5px 13px;border-radius:20px;border:1px solid;font-family:'Fira Code',monospace;font-size:.67rem;font-weight:500}
+.sbadge .d{width:5px;height:5px;border-radius:50%;background:currentColor}
+.sbadge.c{border-color:rgba(0,229,255,.4);color:var(--cyan);background:rgba(0,229,255,.07)}
+.sbadge.g{border-color:rgba(6,214,160,.4);color:var(--green);background:rgba(6,214,160,.07)}
+.sbadge.go{border-color:rgba(255,214,10,.4);color:var(--gold);background:rgba(255,214,10,.07)}
+.sbadge.r{border-color:rgba(239,35,60,.4);color:var(--red);background:rgba(239,35,60,.07)}
+
+/* TABS */
+.tnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.tbtn{padding:8px 16px;border-radius:10px;border:1px solid var(--border2);background:var(--card);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:500;color:var(--text3);transition:all .2s}
+.tbtn:hover{color:var(--text)}.tbtn.active{background:rgba(0,229,255,.1);border-color:rgba(0,229,255,.4);color:var(--cyan)}
+.tpanel{display:none;animation:fu .25s ease}.tpanel.active{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* KPI */
+.kg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.kg.k4{grid-template-columns:repeat(4,1fr)}.kg.k2{grid-template-columns:repeat(2,1fr)}
+.kc{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:16px;position:relative;transition:all .2s;overflow:hidden}
+.kc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:14px 14px 0 0}
+.kc.k::before{background:linear-gradient(90deg,var(--cyan),var(--blue))}.kc.d::before{background:linear-gradient(90deg,var(--green),var(--mag))}
+.kc.gr::before{background:linear-gradient(90deg,var(--green),var(--cyan2))}.kc.go::before{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.kc.mg::before{background:linear-gradient(90deg,var(--mag),var(--mag2))}.kc.re::before{background:linear-gradient(90deg,var(--red),var(--orange))}
+.kc:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.ktag{font-size:.58rem;letter-spacing:1.5px;color:var(--text3);text-transform:uppercase;margin-bottom:8px}
+.kval{font-family:'Fira Code',monospace;font-size:1.6rem;font-weight:600;line-height:1;margin-bottom:4px}
+.kval.vc{color:var(--cyan)}.kval.vg{color:var(--green)}.kval.vgo{color:var(--gold)}.kval.vm{color:var(--mag)}.kval.vr{color:var(--red)}
+.kunit{font-size:.58rem;color:var(--text3)}
+.kwide{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:18px 20px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* TABLE */
+.twrap{background:var(--card);border:1px solid var(--border2);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.rtbl{width:100%;border-collapse:collapse}
+.rtbl th{font-family:'Fira Code',monospace;font-size:.56rem;letter-spacing:2px;color:var(--text3);text-transform:uppercase;text-align:left;padding:11px 16px;background:var(--card2);border-bottom:1px solid var(--border)}
+.rtbl td{padding:9px 16px;font-family:'Fira Code',monospace;font-size:.74rem;border-bottom:1px solid rgba(29,46,71,.5)}
+.rtbl tr:last-child td{border-bottom:none}.rtbl tr:hover td{background:rgba(0,229,255,.02)}
+.tc{color:var(--cyan)}.tg{color:var(--green)}.tgo{color:var(--gold)}.tm{color:var(--mag)}.tl{color:var(--text2)}.td{color:var(--text3)}.tr{color:var(--red)}
+
+/* ── CHART CANVAS ── */
+.chart-wrap{background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:20px;margin-bottom:14px}
+.chart-title{font-family:'Fira Code',monospace;font-size:.65rem;letter-spacing:2px;color:var(--text3);text-transform:uppercase;margin-bottom:14px}
+canvas{width:100%!important;border-radius:8px}
+
+/* ── STEP BY STEP ── */
+.step-card{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:18px;margin-bottom:10px;position:relative;overflow:hidden}
+.step-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px}
+.step-card.sk::before{background:linear-gradient(180deg,var(--cyan),var(--blue))}
+.step-card.sd::before{background:linear-gradient(180deg,var(--green),var(--mag))}
+.step-num{font-family:'Fira Code',monospace;font-size:.58rem;letter-spacing:2px;color:var(--text3);text-transform:uppercase;margin-bottom:6px}
+.step-title{font-size:.85rem;font-weight:600;color:var(--text);margin-bottom:8px}
+.step-formula{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-family:'Fira Code',monospace;font-size:.75rem;line-height:1.7;margin-bottom:8px}
+.step-result{font-family:'Fira Code',monospace;font-size:.82rem;font-weight:600;padding:8px 14px;border-radius:8px;display:inline-block;margin-top:4px}
+.step-result.rk{background:rgba(0,229,255,.1);color:var(--cyan)}.step-result.rd{background:rgba(6,214,160,.1);color:var(--green)}
+
+/* ── REPORT CARD ── */
+.report-card{background:var(--card);border:1px solid var(--border2);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.rc-header{background:linear-gradient(90deg,rgba(0,229,255,.1),rgba(6,214,160,.05));padding:16px 20px;border-bottom:1px solid var(--border2);display:flex;align-items:center;gap:12px}
+.rc-title{font-size:1rem;font-weight:700;color:var(--text)}.rc-sub{font-size:.72rem;color:var(--text3);margin-top:2px}
+.rc-body{padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.rc-item{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;background:var(--card2);border:1px solid var(--border)}
+.rc-icon{font-size:1.2rem;flex-shrink:0;width:28px;text-align:center}
+.rc-text{flex:1}
+.rc-label{font-size:.78rem;font-weight:500;color:var(--text);margin-bottom:2px}
+.rc-detail{font-family:'Fira Code',monospace;font-size:.68rem;color:var(--text3)}
+.rc-badge{font-family:'Fira Code',monospace;font-size:.62rem;font-weight:600;padding:4px 12px;border-radius:8px;flex-shrink:0}
+.rc-badge.pass{background:rgba(6,214,160,.15);color:var(--green)}.rc-badge.warn{background:rgba(255,214,10,.15);color:var(--gold)}.rc-badge.fail{background:rgba(239,35,60,.15);color:var(--red)}
+.rc-score{padding:16px 20px;border-top:1px solid var(--border2);display:flex;align-items:center;justify-content:space-between}
+.rc-score-val{font-family:'Fira Code',monospace;font-size:2rem;font-weight:700}
+.rc-grade{font-family:'Fira Code',monospace;font-size:1.4rem;font-weight:700;padding:8px 18px;border-radius:10px}
+
+/* ── SVG DIAGRAM ── */
+.diag-wrap{background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:20px;margin-bottom:14px}
+.diag-title{font-family:'Fira Code',monospace;font-size:.65rem;letter-spacing:2px;color:var(--text3);text-transform:uppercase;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+svg.hx-diag{width:100%;border-radius:8px;display:block}
+
+/* J FACTORS */
+.jg{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+.jcard{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:14px 10px;text-align:center;transition:all .2s}
+.jcard:hover{transform:translateY(-2px)}.jcard.ok{border-color:rgba(6,214,160,.3)}.jcard.warn{border-color:rgba(255,214,10,.3)}.jcard.bad{border-color:rgba(239,35,60,.3)}
+.jname{font-family:'Fira Code',monospace;font-size:.88rem;font-weight:600;margin-bottom:6px}
+.jval{font-family:'Fira Code',monospace;font-size:1.3rem;font-weight:600;margin-bottom:4px}
+.jdesc{font-size:.55rem;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.jtrack{height:5px;background:var(--card2);border-radius:3px;overflow:hidden;margin-bottom:8px}
+.jfill{height:5px;border-radius:3px;transition:width .8s cubic-bezier(.23,1,.32,1)}
+.jfill.ok{background:linear-gradient(90deg,var(--green),var(--cyan2))}.jfill.warn{background:linear-gradient(90deg,var(--gold),var(--gold2))}.jfill.bad{background:linear-gradient(90deg,var(--red),var(--orange))}
+.jbadge{font-family:'Fira Code',monospace;font-size:.55rem;letter-spacing:1px;padding:3px 8px;border-radius:6px;display:inline-block}
+.jbadge.ok{background:rgba(6,214,160,.12);color:var(--green)}.jbadge.warn{background:rgba(255,214,10,.12);color:var(--gold)}.jbadge.bad{background:rgba(239,35,60,.12);color:var(--red)}
+.jeq{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-family:'Fira Code',monospace;font-size:.73rem;color:var(--text2);margin-bottom:14px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.jev{color:var(--cyan);font-weight:500}.jeo{color:var(--text3)}
+.jer{font-weight:700;padding:2px 10px;border-radius:6px}.jer.pass{background:rgba(6,214,160,.15);color:var(--green)}.jer.fail{background:rgba(239,35,60,.15);color:var(--red)}
+
+/* VERDICT */
+.verd{border-radius:14px;border:1.5px solid;padding:18px 20px;display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+.verd.pass{border-color:rgba(6,214,160,.4);background:rgba(6,214,160,.04)}.verd.fail{border-color:rgba(239,35,60,.4);background:rgba(239,35,60,.04)}
+.vi{font-size:2rem;flex-shrink:0}.vtitle{font-size:.92rem;font-weight:700;letter-spacing:.3px;margin-bottom:5px}
+.vtitle.pass{color:var(--green)}.vtitle.fail{color:var(--red)}
+.vbody{font-family:'Fira Code',monospace;font-size:.7rem;color:var(--text2);line-height:1.7}.vtip{font-size:.68rem;color:var(--gold);margin-top:6px}
+
+/* FLOW AREAS */
+.fg-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+.fa{background:var(--card);border:1px solid var(--border2);border-radius:12px;padding:12px 8px;text-align:center;transition:all .2s}
+.fa:hover{border-color:rgba(199,125,255,.4)}.faname{font-family:'Fira Code',monospace;font-size:.75rem;font-weight:600;color:var(--mag);margin-bottom:4px}
+.faval{font-family:'Fira Code',monospace;font-size:.8rem;color:var(--text);margin-bottom:2px}.faunit{font-size:.55rem;color:var(--text3);letter-spacing:1px}
+
+/* COMPARE */
+.cmpc{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.cmph{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cmptitle{font-size:.78rem;font-weight:600;color:var(--text)}
+.cmpdelta{font-family:'Fira Code',monospace;font-size:.66rem;padding:3px 10px;border-radius:8px}
+.cmpdelta.pos{background:rgba(6,214,160,.12);color:var(--green)}.cmpdelta.neg{background:rgba(239,35,60,.12);color:var(--red)}.cmpdelta.neu{background:var(--card2);color:var(--text3)}
+.brow{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.blbl{font-family:'Fira Code',monospace;font-size:.6rem;width:72px;flex-shrink:0}
+.blbl.k{color:var(--cyan)}.blbl.d{color:var(--green)}
+.btrack{flex:1;height:8px;background:var(--card2);border-radius:4px;overflow:hidden}
+.bfill{height:8px;border-radius:4px;transition:width .8s cubic-bezier(.23,1,.32,1)}
+.bfill.k{background:linear-gradient(90deg,var(--cyan),var(--blue))}.bfill.d{background:linear-gradient(90deg,var(--green),var(--mag))}
+.bnum{font-family:'Fira Code',monospace;font-size:.67rem;width:90px;text-align:right;flex-shrink:0}
+.bnum.k{color:var(--cyan)}.bnum.d{color:var(--green)}
+
+/* SENSITIVITY CHART */
+.sens-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+
+/* LOADER */
+.ldr{display:none;position:fixed;inset:0;z-index:999;background:rgba(8,13,24,.88);backdrop-filter:blur(4px);flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.ldr.show{display:flex}
+.spin{width:52px;height:52px;border:2px solid var(--border2);border-top-color:var(--cyan);border-radius:50%;animation:spin .7s linear infinite;box-shadow:0 0 16px rgba(0,229,255,.2)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ltxt{font-family:'Fira Code',monospace;font-size:.78rem;letter-spacing:2px;color:var(--cyan)}
+
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+@media(max-width:600px){.kg{grid-template-columns:1fr 1fr}.kg.k4{grid-template-columns:1fr 1fr}.jg{grid-template-columns:repeat(3,1fr)}.fg-grid{grid-template-columns:repeat(3,1fr)}.ig.t3{grid-template-columns:1fr 1fr}.sens-row{grid-template-columns:1fr}}
+
+/* ── THEME TOGGLE ── */
+.theme-toggle{position:fixed;top:16px;right:16px;z-index:200;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--border2);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all .25s;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.theme-toggle:hover{transform:scale(1.1);border-color:var(--cyan)}
+
+/* ── LIGHT THEME ── */
+body.light{
+  --bg:#f6f8fa;--surface:#ffffff;--card:#ffffff;--card2:#f0f2f5;
+  --border:#d0d7de;--border2:#b0bac6;
+  --cyan:#0969da;--cyan2:#1f7ed4;--gold:#9a6700;--gold2:#b5860d;
+  --mag:#6639ba;--mag2:#8250df;--green:#116329;--green2:#1a7f37;
+  --red:#cf222e;--blue:#0550ae;--orange:#bc4c00;
+  --text:#1f2328;--text2:#636c76;--text3:#9198a1;
+  --muted:#636c76;--magenta:#6639ba;
+}
+body.light::before{
+  background-image:linear-gradient(rgba(9,105,218,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(9,105,218,.05) 1px,transparent 1px);
+}
+body.light .ldr{background:rgba(246,248,250,.95)}
+body.light .spin{border-color:#d0d7de;border-top-color:#0969da}
+body.light .ltxt{color:#0969da}
+body.light .theme-toggle{background:#ffffff;border-color:#d0d7de;box-shadow:0 4px 16px rgba(0,0,0,.1)}
+body.light .iw input,body.light .iw select{background:#ffffff;border-color:#d0d7de;color:#1f2328}
+body.light .iw input:focus{border-color:#0969da;background:#f0f6ff;box-shadow:0 0 0 3px rgba(9,105,218,.12)}
+body.light .kc:hover{box-shadow:0 8px 24px rgba(0,0,0,.1)}
+body.light .kval.vc{text-shadow:none}
+body.light .kval.vg{text-shadow:none}
+body.light .kval.vgo{text-shadow:none}
+body.light .kval.vm{text-shadow:none}
+body.light .kval.vor{text-shadow:none}
+body.light .kval.vr{text-shadow:none}
+body.light .m-btn.ak{box-shadow:0 0 16px rgba(9,105,218,.15)}
+body.light .m-btn.ad{box-shadow:0 0 16px rgba(17,99,41,.15)}
+
+
+/* ── UNIT SELECTOR ── */
+.iw-unit{display:flex;gap:6px;align-items:stretch}
+.iw-unit input{flex:1;min-width:0;width:auto!important}
+.unit-sel{background:var(--card2);border:1px solid var(--border2);border-radius:10px;
+  color:var(--cyan);padding:0 6px;font-family:'Fira Code',monospace;font-size:.68rem;
+  cursor:pointer;outline:none;transition:all .2s;-webkit-appearance:none;appearance:none;
+  min-width:52px;max-width:70px;text-align:center;flex-shrink:0;height:auto}
+.unit-sel:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.1)}
+body.light .unit-sel{background:#fff;color:var(--cyan);border-color:var(--border2)}
+
+/* ── SENSITIVITY ANALYSIS ── */
+.sens-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:14px;overflow:hidden;box-sizing:border-box}
+.sens-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.sens-slider-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;min-width:0}
+.sens-slider-label{font-family:'Fira Code',monospace;font-size:.65rem;color:var(--text2);min-width:0;flex:0 0 auto;max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sens-slider{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:5px;border-radius:3px;background:var(--border2);outline:none;cursor:pointer}
+.sens-slider::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--cyan);cursor:pointer;box-shadow:0 0 6px rgba(0,229,255,.4)}
+.sens-slider::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--cyan);cursor:pointer;border:none}
+.sens-val{font-family:'Fira Code',monospace;font-size:.68rem;color:var(--cyan);min-width:44px;max-width:54px;text-align:right;flex-shrink:0;overflow:hidden;text-overflow:ellipsis}
+.sens-val{font-family:'Fira Code',monospace;font-size:.72rem;color:var(--cyan);min-width:52px;text-align:right;flex-shrink:0}
+.sens-charts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.sens-grid{grid-template-columns:1fr}.sens-charts{grid-template-columns:1fr}.sens-slider-label{min-width:120px}}
+
+/* ── STEP 3-LINE FORMAT ── */
+.step-formula-line{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-family:'Fira Code',monospace;font-size:.72rem;line-height:1.7;margin-bottom:4px;color:var(--text2)}
+.step-subs-line{background:rgba(0,229,255,.05);border:1px solid rgba(0,229,255,.15);border-radius:8px;padding:8px 14px;font-family:'Fira Code',monospace;font-size:.72rem;line-height:1.7;margin-bottom:4px;color:var(--cyan)}
+.step-result-line{background:rgba(6,214,160,.08);border:1px solid rgba(6,214,160,.2);border-radius:8px;padding:8px 14px;font-family:'Fira Code',monospace;font-size:.8rem;font-weight:700;color:var(--green);margin-bottom:2px}
+body.light .step-subs-line{background:rgba(9,105,218,.05);border-color:rgba(9,105,218,.2)}
+body.light .step-result-line{background:rgba(17,99,41,.06);border-color:rgba(17,99,41,.2)}
+
+/* ── WHAT CHANGED INDICATOR ── */
+.changed-badge{display:inline-flex;align-items:center;gap:4px;font-family:'Fira Code',monospace;font-size:.6rem;padding:2px 8px;border-radius:6px;font-weight:600;margin-left:6px}
+.changed-badge.up{background:rgba(6,214,160,.15);color:var(--green)}
+.changed-badge.down{background:rgba(239,35,60,.15);color:var(--red)}
+.changed-badge.same{background:var(--card2);color:var(--text3)}
+.change-banner{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px;display:flex;flex-direction:column;gap:8px}
+.change-banner-title{font-family:'Fira Code',monospace;font-size:.62rem;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+.change-row{display:flex;align-items:center;justify-content:space-between;font-size:.78rem;color:var(--text2);padding:4px 0;border-bottom:1px solid var(--border)}
+.change-row:last-child{border-bottom:none}
+
+/* ── FLUID SELECTOR ── */
+.fluid-btn{padding:7px 16px;border-radius:8px;border:1px solid var(--border2);background:var(--card2);cursor:pointer;font-family:'Fira Code',monospace;font-size:.68rem;color:var(--cyan);transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.fluid-btn:hover{border-color:var(--cyan);background:rgba(0,229,255,.08)}
+.fluid-modal{display:none;position:fixed;inset:0;z-index:300;background:rgba(13,17,23,.85);backdrop-filter:blur(6px);align-items:center;justify-content:center}
+.fluid-modal.open{display:flex}
+.fluid-box{background:var(--card);border:1.5px solid var(--border2);border-radius:18px;padding:24px;width:90%;max-width:560px;max-height:80vh;overflow-y:auto}
+.fluid-box-title{font-family:'Fira Code',monospace;font-size:.72rem;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.fluid-close{cursor:pointer;color:var(--text3);font-size:1.2rem;transition:color .2s}
+.fluid-close:hover{color:var(--red)}
+.fluid-search{width:100%;background:var(--card2);border:1px solid var(--border2);border-radius:10px;color:var(--text);padding:10px 14px;font-family:'Fira Code',monospace;font-size:.8rem;outline:none;margin-bottom:14px}
+.fluid-search:focus{border-color:var(--cyan)}
+.fluid-cat{font-family:'Fira Code',monospace;font-size:.58rem;letter-spacing:2px;color:var(--text3);text-transform:uppercase;margin:12px 0 6px}
+.fluid-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fluid-item{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;cursor:pointer;transition:all .2s}
+.fluid-item:hover{border-color:var(--cyan);background:rgba(0,229,255,.06)}
+.fluid-item-name{font-size:.8rem;font-weight:600;color:var(--text);margin-bottom:4px}
+.fluid-item-props{font-family:'Fira Code',monospace;font-size:.62rem;color:var(--text3);line-height:1.6}
+.fluid-props-preview{margin-top:8px;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px;display:none}
+.fluid-props-preview.show{display:block}
+</style>
+</head>
+<body>
+
+<div class="ldr" id="ldr"><div class="spin"></div><div class="ltxt">Computing...</div></div>
+
+<button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+
+<!-- FLUID PICKER MODAL -->
+<div class="fluid-modal" id="fluidModal" onclick="if(event.target===this)closeFluidPicker()">
+  <div class="fluid-box">
+    <div class="fluid-box-title">
+      <span>🧪 Select Fluid — Auto-fill Properties</span>
+      <span class="fluid-close" onclick="closeFluidPicker()">✕</span>
+    </div>
+    <input class="fluid-search" id="fluidSearch" placeholder="Search fluids... (water, oil, air, kerosene...)" oninput="renderFluidList(this.value)"/>
+    <div id="fluidList"></div>
+  </div>
+</div>
+<div class="wrap">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="uni-badge"><div class="dot"></div>CHPE4412 · Process Heat Transfer · Dr. Ghulam Murshid · SP-26</div>
+  <div class="hero-title"><span class="c1">Shell &amp; Tube</span> <span class="c2">Heat Exchanger</span><br/><span class="c3">Design Suite</span></div>
+  <div class="hero-sub">// Kern Method &nbsp;—&nbsp; Delaware Method &nbsp;—&nbsp; Full Analysis</div>
+
+  <div style="margin-top:28px;display:inline-block;width:100%;max-width:560px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div style="background:var(--card);border:1px solid var(--border2);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:12px;border-left:3px solid var(--cyan)">
+        <div style="width:32px;height:32px;border-radius:50%;background:rgba(0,229,255,.12);border:1.5px solid var(--cyan);display:flex;align-items:center;justify-content:center;font-family:'Fira Code',monospace;font-size:.72rem;color:var(--cyan);flex-shrink:0">IR</div>
+        <div><div style="font-size:.82rem;font-weight:600;color:var(--text);margin-bottom:2px">Iman Al Rabiei</div><div style="font-family:'Fira Code',monospace;font-size:.65rem;color:var(--muted)">ID: 141316</div></div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border2);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:12px;border-left:3px solid var(--green)">
+        <div style="width:32px;height:32px;border-radius:50%;background:rgba(0,230,118,.12);border:1.5px solid var(--green);display:flex;align-items:center;justify-content:center;font-family:'Fira Code',monospace;font-size:.72rem;color:var(--green);flex-shrink:0">WT</div>
+        <div><div style="font-size:.82rem;font-weight:600;color:var(--text);margin-bottom:2px">Wala Al Taiwani</div><div style="font-family:'Fira Code',monospace;font-size:.65rem;color:var(--muted)">ID: 141085</div></div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border2);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:12px;border-left:3px solid var(--gold)">
+        <div style="width:32px;height:32px;border-radius:50%;background:rgba(255,214,10,.12);border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Fira Code',monospace;font-size:.72rem;color:var(--gold);flex-shrink:0">EA</div>
+        <div><div style="font-size:.82rem;font-weight:600;color:var(--text);margin-bottom:2px">Eman Al Abri</div><div style="font-family:'Fira Code',monospace;font-size:.65rem;color:var(--muted)">ID: 142837</div></div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border2);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:12px;border-left:3px solid var(--mag)">
+        <div style="width:32px;height:32px;border-radius:50%;background:rgba(199,125,255,.12);border:1.5px solid var(--mag);display:flex;align-items:center;justify-content:center;font-family:'Fira Code',monospace;font-size:.72rem;color:var(--mag);flex-shrink:0">NA</div>
+        <div><div style="font-size:.82rem;font-weight:600;color:var(--text);margin-bottom:2px">Nuha Al Alawi</div><div style="font-family:'Fira Code',monospace;font-size:.65rem;color:var(--muted)">ID: 137710</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT TOGGLE -->
+<div class="slabel muted">Unit System</div>
+<div class="unit-toggle" style="margin-bottom:20px">
+  <button class="unit-btn active" id="usi" onclick="setUnits('si')">SI (m, kg, W)</button>
+  <button class="unit-btn" id="uimp" onclick="setUnits('imperial')">British (ft, lb, BTU)</button>
+</div>
+
+<!-- METHOD -->
+<div class="slabel">Calculation Method</div>
+<div class="method-row">
+  <button class="m-btn ak" id="bk" onclick="setMethod('kern')"><div class="mdot k"></div>Kern Method</button>
+  <button class="m-btn" id="bd" onclick="setMethod('delaware')"><div class="mdot d"></div>Delaware Method</button>
+</div>
+
+<!-- GEOMETRY -->
+<div class="slabel">Shell &amp; Tube Geometry</div>
+<div class="icard cg">
+  <div class="ig" style="margin-bottom:12px">
+    <div class="iw"><label class="lc" id="lbl-Ds">Shell Inner Diameter — Ds (m)</label><div class="iw-unit"><input type="number" id="Ds" value="0.489" step="0.001"/><select class="unit-sel" id="usel-Ds" onchange="convertUnit('Ds',this)"><option value="m">m</option><option value="mm">mm</option><option value="cm">cm</option><option value="ft">ft</option><option value="in">in</option></select></div></div>
+    <div class="iw"><label class="lc" id="lbl-Do">Tube Outer Diameter — Do (m)</label><div class="iw-unit"><input type="number" id="Do" value="0.0254" step="0.0001"/><select class="unit-sel" id="usel-Do" onchange="convertUnit('Do',this)"><option value="m">m</option><option value="mm">mm</option><option value="cm">cm</option><option value="ft">ft</option><option value="in">in</option></select></div></div>
+    <div class="iw"><label class="lc" id="lbl-Di">Tube Inner Diameter — Di (m)</label><div class="iw-unit"><input type="number" id="Di" value="0.0229" step="0.0001"/><select class="unit-sel" id="usel-Di" onchange="convertUnit('Di',this)"><option value="m">m</option><option value="mm">mm</option><option value="cm">cm</option><option value="ft">ft</option><option value="in">in</option></select></div></div>
+    <div class="iw"><label class="lc" id="lbl-PT">Tube Pitch — PT (m)</label><div class="iw-unit"><input type="number" id="PT" value="0.03175" step="0.0001"/><select class="unit-sel" id="usel-PT" onchange="convertUnit('PT',this)"><option value="m">m</option><option value="mm">mm</option><option value="cm">cm</option><option value="ft">ft</option><option value="in">in</option></select></div></div>
+    <div class="iw"><label class="lc" id="lbl-B">Baffle Spacing — B (m)</label><div class="iw-unit"><input type="number" id="B" value="0.09779" step="0.001"/><select class="unit-sel" id="usel-B" onchange="convertUnit('B',this)"><option value="m">m</option><option value="mm">mm</option><option value="cm">cm</option><option value="ft">ft</option><option value="in">in</option></select></div></div>
+    <div class="iw"><label class="lc" id="lbl-L">Tube Length — L (m)</label><div class="iw-unit"><input type="number" id="L" value="4.267" step="0.1"/><select class="unit-sel" id="usel-L" onchange="convertUnit('L',this)"><option value="m">m</option><option value="mm">mm</option><option value="cm">cm</option><option value="ft">ft</option><option value="in">in</option></select></div></div>
+    <div class="iw"><label class="lc">Number of Tubes — nt</label><input type="number" id="nt" value="124" step="1"/></div>
+    <div class="iw"><label class="lc">Number of Tube Passes — np</label><input type="number" id="np" value="2" step="1"/></div>
+  </div>
+  <div class="ig s1">
+    <div class="iw"><label class="ld">Tube Layout</label>
+      <select id="layout"><option value="square">Square — 90°</option><option value="triangular">Triangular — 30°</option><option value="rotated_square">Rotated Square — 45°</option></select>
+    </div>
+  </div>
+</div>
+
+<!-- DELAWARE -->
+<div id="del-sec" style="opacity:.4;transition:opacity .3s;pointer-events:none">
+  <div class="slabel mag">Delaware Parameters</div>
+  <div class="icard mg">
+    <div class="ig">
+      <div class="iw"><label class="lm">Outer Tube Limit Diameter — Dotl (m)</label><div class="iw-unit"><input type="number" id="Dotl" value="0.4545" step="0.001"/><select class="unit-sel" id="usel-Dotl" onchange="convertUnit('Dotl',this)"><option value="m">m</option><option value="mm">mm</option><option value="cm">cm</option><option value="ft">ft</option><option value="in">in</option></select></div></div>
+      <div class="iw"><label class="lm">Baffle Cut Fraction — Bc</label><input type="number" id="Bc" value="0.20" step="0.01"/></div>
+      <div class="iw"><label class="lm">Number of Baffles — nb</label><input type="number" id="nb" value="42" step="1"/></div>
+      <div class="iw"><label class="lm">Number of Sealing Strip Pairs — Nss</label><input type="number" id="Nss" value="2" step="1"/></div>
+    </div>
+    <div class="formula-box"><span class="fm">h</span> = <span class="fc">h_ideal</span> × ( <span class="fg">Jc</span> × <span class="fg">Jl</span> × <span class="fg">Jb</span> × <span class="fg">Js</span> × <span class="fg">Jr</span> ) &nbsp;&nbsp; product ≥ 0.5 required</div>
+  </div>
+</div>
+
+<!-- SHELL FLUID -->
+<div class="icard cg" style="margin-bottom:14px">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid rgba(0,229,255,.15)">
+    <div class="slabel" style="margin-bottom:0;padding-bottom:0;border-bottom:none">Shell-Side Fluid</div>
+    <button class="fluid-btn" onclick="openFluidPicker('shell')">🧪 Select Fluid</button>
+  </div>
+  <div id="fluid-name-shell" style="display:none;align-items:center;gap:8px;margin-bottom:12px;padding:8px 12px;background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.2);border-radius:8px">
+    <span style="font-size:.9rem">🧪</span>
+    <span style="font-family:'Fira Code',monospace;font-size:.72rem;color:var(--cyan);font-weight:500" id="fluid-name-shell-text">—</span>
+    <span style="font-family:'Fira Code',monospace;font-size:.62rem;color:var(--text3);margin-left:auto">Shell-side fluid</span>
+  </div>
+  <div class="ig">
+    <div class="iw"><label class="lc">Mass Flow Rate (kg/s)</label><div class="iw-unit"><input type="number" id="mo_s" value="5.669" step="0.01"/><select class="unit-sel" id="usel-mo_s" onchange="convertUnit('mo_s',this)"><option value="kg/s">kg/s</option><option value="kg/h">kg/h</option><option value="lb/h">lb/h</option></select></div></div>
+    <div class="iw"><label class="lc">Density (kg/m³)</label><div class="iw-unit"><input type="number" id="rho_s" value="780" step="1"/><select class="unit-sel" id="usel-rho_s" onchange="convertUnit('rho_s',this)"><option value="kg/m³">kg/m³</option><option value="lb/ft³">lb/ft³</option><option value="g/cm³">g/cm³</option></select></div></div>
+    <div class="iw"><label class="lc">Dynamic Viscosity (Pa·s)</label><div class="iw-unit"><input type="number" id="mu_s" value="0.001" step="0.0001"/><select class="unit-sel" id="usel-mu_s" onchange="convertUnit('mu_s',this)"><option value="Pa·s">Pa·s</option><option value="cP">cP</option><option value="lb/fth">lb/ft·h</option></select></div></div>
+    <div class="iw"><label class="lc">Heat Capacity (J/kg·K)</label><div class="iw-unit"><input type="number" id="Cp_s" value="2100" step="10"/><select class="unit-sel" id="usel-Cp_s" onchange="convertUnit('Cp_s',this)"><option value="J/kgK">J/kg·K</option><option value="kJ/kgK">kJ/kg·K</option><option value="BTU/lbF">BTU/lb·°F</option></select></div></div>
+    <div class="iw"><label class="lc">Prandtl Number — Pr_s</label><div class="iw-unit"><input type="number" id="Pr_s" value="16.154" step="0.001"/><span style="background:var(--card2);border:1px solid var(--border2);border-radius:10px;color:var(--text3);padding:0 10px;font-family:'Fira Code',monospace;font-size:.68rem;display:flex;align-items:center;white-space:nowrap;flex-shrink:0;min-width:36px;justify-content:center">—</span></div></div>
+  </div>
+</div>
+
+<!-- TUBE FLUID -->
+<div class="icard gold" style="margin-bottom:14px">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid rgba(255,214,10,.15)">
+    <div class="slabel gold" style="margin-bottom:0;padding-bottom:0;border-bottom:none">Tube-Side Fluid</div>
+    <button class="fluid-btn" style="color:var(--gold);border-color:rgba(255,214,10,.4)" onclick="openFluidPicker('tube')">🧪 Select Fluid</button>
+  </div>
+  <div id="fluid-name-tube" style="display:none;align-items:center;gap:8px;margin-bottom:12px;padding:8px 12px;background:rgba(255,214,10,.07);border:1px solid rgba(255,214,10,.2);border-radius:8px">
+    <span style="font-size:.9rem">🧪</span>
+    <span style="font-family:'Fira Code',monospace;font-size:.72rem;color:var(--gold);font-weight:500" id="fluid-name-tube-text">—</span>
+    <span style="font-family:'Fira Code',monospace;font-size:.62rem;color:var(--text3);margin-left:auto">Tube-side fluid</span>
+  </div>
+  <div class="ig">
+    <div class="iw"><label class="lg">Mass Flow Rate (kg/s)</label><div class="iw-unit"><input type="number" id="mo_t" value="5.669" step="0.01"/><select class="unit-sel" id="usel-mo_t" onchange="convertUnit('mo_t',this)"><option value="kg/s">kg/s</option><option value="kg/h">kg/h</option><option value="lb/h">lb/h</option></select></div></div>
+    <div class="iw"><label class="lg">Density (kg/m³)</label><div class="iw-unit"><input type="number" id="rho_t" value="850" step="1"/><select class="unit-sel" id="usel-rho_t" onchange="convertUnit('rho_t',this)"><option value="kg/m³">kg/m³</option><option value="lb/ft³">lb/ft³</option><option value="g/cm³">g/cm³</option></select></div></div>
+    <div class="iw"><label class="lg">Dynamic Viscosity (Pa·s)</label><div class="iw-unit"><input type="number" id="mu_t" value="0.0025" step="0.0001"/><select class="unit-sel" id="usel-mu_t" onchange="convertUnit('mu_t',this)"><option value="Pa·s">Pa·s</option><option value="cP">cP</option><option value="lb/fth">lb/ft·h</option></select></div></div>
+    <div class="iw"><label class="lg">Heat Capacity (J/kg·K)</label><div class="iw-unit"><input type="number" id="Cp_t" value="2000" step="10"/><select class="unit-sel" id="usel-Cp_t" onchange="convertUnit('Cp_t',this)"><option value="J/kgK">J/kg·K</option><option value="kJ/kgK">kJ/kg·K</option><option value="BTU/lbF">BTU/lb·°F</option></select></div></div>
+    <div class="iw"><label class="lg">Prandtl Number — Pr_t</label><div class="iw-unit"><input type="number" id="Pr_t" value="41.667" step="0.001"/><span style="background:var(--card2);border:1px solid var(--border2);border-radius:10px;color:var(--text3);padding:0 10px;font-family:'Fira Code',monospace;font-size:.68rem;display:flex;align-items:center;white-space:nowrap;flex-shrink:0;min-width:36px;justify-content:center">—</span></div></div>
+  </div>
+</div>
+
+<!-- TEMPERATURE PROFILE -->
+<div class="slabel" style="color:var(--orange)">Temperature Profile</div>
+<div class="icard" style="border-color:rgba(255,107,53,.3);box-shadow:0 0 20px rgba(255,107,53,.05);margin-bottom:14px">
+  <div class="ig">
+    <div class="iw"><label style="color:var(--orange);font-family:'Fira Code',monospace;font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase" id="lbl-Thi">Hot Fluid Inlet Temperature — Shell (°C)</label><div class="iw-unit"><input type="number" id="Thi" value="150" step="1"/><select class="unit-sel" id="usel-Thi" onchange="convertUnit('Thi',this)"><option value="°C">°C</option><option value="°F">°F</option></select></div></div>
+    <div class="iw"><label style="color:var(--orange);font-family:'Fira Code',monospace;font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase" id="lbl-Tho">Hot Fluid Outlet Temperature — Shell (°C)</label><div class="iw-unit"><input type="number" id="Tho" value="100" step="1"/><select class="unit-sel" id="usel-Tho" onchange="convertUnit('Tho',this)"><option value="°C">°C</option><option value="°F">°F</option></select></div></div>
+    <div class="iw"><label style="color:var(--cyan);font-family:'Fira Code',monospace;font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase" id="lbl-Tci">Cold Fluid Inlet Temperature — Tube (°C)</label><div class="iw-unit"><input type="number" id="Tci" value="30" step="1"/><select class="unit-sel" id="usel-Tci" onchange="convertUnit('Tci',this)"><option value="°C">°C</option><option value="°F">°F</option></select></div></div>
+    <div class="iw"><label style="color:var(--cyan);font-family:'Fira Code',monospace;font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase">Number of Shell Passes</label><input type="number" id="Nsp" value="1" step="1" min="1" max="4"/></div>
+  </div>
+  <div style="background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-family:'Fira Code',monospace;font-size:.73rem;color:var(--text2);margin-top:12px">
+    <span style="color:var(--orange)">LMTD</span> = (ΔT₁ − ΔT₂) / ln(ΔT₁/ΔT₂) &nbsp;·&nbsp; <span style="color:var(--gold)">Q</span> = U × A × F × LMTD &nbsp;·&nbsp; <span style="color:var(--cyan)">T_cold_out</span> = calculated
+  </div>
+</div>
+
+<!-- FOULING -->
+<div class="slabel muted">Fouling Resistances</div>
+<div class="icard" style="margin-bottom:24px">
+  <div class="ig">
+    <div class="iw"><label class="ld">Shell-Side Fouling Resistance — Rfo</label><div class="iw-unit"><input type="number" id="Rfo" value="0.0002" step="0.00001"/><select class="unit-sel" id="usel-Rfo" onchange="convertUnit('Rfo',this)"><option value="m²K/W">m²·K/W</option><option value="ft²hF/BTU">ft²·h·°F/BTU</option></select></div></div>
+    <div class="iw"><label class="ld">Tube-Side Fouling Resistance — Rfi</label><div class="iw-unit"><input type="number" id="Rfi" value="0.0002" step="0.00001"/><select class="unit-sel" id="usel-Rfi" onchange="convertUnit('Rfi',this)"><option value="m²K/W">m²·K/W</option><option value="ft²hF/BTU">ft²·h·°F/BTU</option></select></div></div>
+  </div>
+</div>
+
+<!-- BUTTONS -->
+<div class="btn-gap">
+  <button class="btn-main bc" onclick="runCalc()">▶ &nbsp; Calculate</button>
+  <button class="btn-main bd" onclick="runBoth()">⟳ &nbsp; Compare Both Methods</button>
+  <button class="btn-main bo" onclick="openSensitivity()">📊 &nbsp; Sensitivity Analysis</button>
+</div>
+
+<!-- RESULTS -->
+<div class="rw" id="rw">
+  <div class="divider"></div>
+  <div class="srow" id="srow"></div>
+
+
+  <div class="tnav">
+    <button class="tbtn active" onclick="showTab('overview')">Overview</button>
+    <button class="tbtn" onclick="showTab('diagram')">HX Diagram</button>
+    <button class="tbtn" onclick="showTab('thermal')">🌡 Thermal</button>
+    <button class="tbtn" onclick="showTab('charts')">Charts</button>
+    <button class="tbtn" onclick="showTab('steps')">Step-by-Step</button>
+    <button class="tbtn" onclick="showTab('jfactors')">J-Factors</button>
+    <button class="tbtn" onclick="showTab('report')">Report Card</button>
+    <button class="tbtn" onclick="showTab('split')">Split View</button>
+    <button class="tbtn" onclick="showTab('iterations')">Design Summary</button>
+  </div>
+  <div class="tpanel active" id="tab-overview"></div>
+  <div class="tpanel" id="tab-diagram"></div>
+  <div class="tpanel" id="tab-thermal"></div>
+  <div class="tpanel" id="tab-charts"></div>
+  <div class="tpanel" id="tab-steps"></div>
+  <div class="tpanel" id="tab-iterations"></div>
+  <div class="tpanel" id="tab-jfactors"></div>
+  <div class="tpanel" id="tab-compare"></div>
+  <div class="tpanel" id="tab-sensitivity"></div>
+  <div class="tpanel" id="tab-optimizer"></div>
+  <div class="tpanel" id="tab-report"></div>
+  <div class="tpanel" id="tab-split"></div>
+</div>
+
+</div><!-- end wrap -->
+
+<script>
+/* ════════════════════════════════════════
+   STATE & HELPERS
+════════════════════════════════════════ */
+let activeMethod='kern', unitSys='si', lastK=null, lastD=null, prevResults=null;
+const g=id=>parseFloat(document.getElementById(id).value)||0;
+const gi=id=>parseInt(document.getElementById(id).value)||0;
+const gs=id=>document.getElementById(id).value;
+const sv=(id,v)=>document.getElementById(id).value=v;
+const fmt=(v,d=2)=>typeof v==='number'?v.toFixed(d):v;
+
+/* ════════════════════════════════════════
+   PRESETS
+════════════════════════════════════════ */
+const PRESETS={
+  // Example 5.1 — Kern Method (Kerosene shell / Crude Oil tube)
+  ex51:{Ds:0.5397,Do:0.0254,Di:0.02121,PT:0.03175,B:0.16192,L:6.096,nt:156,np:6,layout:'square',
+    Dotl:0.5080,Bc:0.20,nb:36,Nss:2,
+    mo_s:5.6699,rho_s:785,mu_s:0.000401,Cp_s:2470.2,Pr_s:7.24,
+    mo_t:18.8997,rho_t:850,mu_t:0.003596,Cp_t:2051.5,Pr_t:55.36,
+    Rfo:0.000176,Rfi:0.000528,Thi:198.9,Tho:121.1,Tci:37.8,Nsp:1},
+  // Example 6.1 — Delaware Method (Kerosene shell / Crude Oil tube)
+  ex61:{Ds:0.489,Do:0.0254,Di:0.0229,PT:0.03175,B:0.09779,L:4.267,nt:124,np:2,layout:'square',
+    Dotl:0.4545,Bc:0.20,nb:42,Nss:2,
+    mo_s:5.669,rho_s:780,mu_s:0.001,Cp_s:2100,Pr_s:16.154,
+    mo_t:5.669,rho_t:850,mu_t:0.0025,Cp_t:2000,Pr_t:41.667,
+    Rfo:0.0002,Rfi:0.0002,Thi:150,Tho:100,Tci:30,Nsp:2},
+};
+function loadPreset(key){
+  document.querySelectorAll('.preset-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  if(key==='custom')return;
+  const p=PRESETS[key]; if(!p)return;
+  Object.keys(p).forEach(k=>{const el=document.getElementById(k);if(el)el.value=p[k];});
+}
+
+/* ════════════════════════════════════════
+   UNIT SYSTEM
+════════════════════════════════════════ */
+function setUnits(u){
+  unitSys=u;
+  document.getElementById('usi').className='unit-btn'+(u==='si'?' active':'');
+  document.getElementById('uimp').className='unit-btn'+(u==='imperial'?' active':'');
+  document.getElementById('unit-lbl')&&(document.getElementById('unit-lbl').textContent=u==='si'?'SI':'British');
+  if(u==='imperial') toImperial(); else toSI();
+  // Update geometry labels
+  const isSI=u==='si';
+  const labels={
+    'lbl-Ds': isSI?'Shell Inner Diameter — Ds (m)':'Shell Inner Diameter — Ds (ft)',
+    'lbl-Do': isSI?'Tube Outer Diameter — Do (m)':'Tube Outer Diameter — Do (ft)',
+    'lbl-Di': isSI?'Tube Inner Diameter — Di (m)':'Tube Inner Diameter — Di (ft)',
+    'lbl-PT': isSI?'Tube Pitch — PT (m)':'Tube Pitch — PT (ft)',
+    'lbl-B':  isSI?'Baffle Spacing — B (m)':'Baffle Spacing — B (ft)',
+    'lbl-L':  isSI?'Tube Length — L (m)':'Tube Length — L (ft)',
+    'lbl-Thi': isSI?'Hot Fluid Inlet Temperature — Shell (°C)':'Hot Fluid Inlet Temperature — Shell (°F)',
+    'lbl-Tho': isSI?'Hot Fluid Outlet Temperature — Shell (°C)':'Hot Fluid Outlet Temperature — Shell (°F)',
+    'lbl-Tci': isSI?'Cold Fluid Inlet Temperature — Tube (°C)':'Cold Fluid Inlet Temperature — Tube (°F)',
+  };
+  Object.entries(labels).forEach(([id,txt])=>{const el=document.getElementById(id);if(el)el.textContent=txt;});
+}
+function _switchFieldUnit(fieldId, newUnit){
+  // Programmatically switch a per-field unit selector and trigger the conversion
+  const sel=document.getElementById('usel-'+fieldId);
+  if(!sel) return;
+  sel.value=newUnit;
+  convertUnit(fieldId, sel);
+}
+function toImperial(){
+  // Use _switchFieldUnit for ALL fields so prevUnit stays in sync
+  // Geometry: m -> ft
+  ['Ds','Do','Di','PT','B','L','Dotl'].forEach(id=>_switchFieldUnit(id,'ft'));
+  // Temperatures: °C -> °F
+  ['Thi','Tho','Tci'].forEach(id=>_switchFieldUnit(id,'°F'));
+  // Fouling: m²K/W -> ft²hF/BTU
+  ['Rfo','Rfi'].forEach(id=>_switchFieldUnit(id,'ft²hF/BTU'));
+}
+function toSI(){
+  // Geometry: ft -> m
+  ['Ds','Do','Di','PT','B','L','Dotl'].forEach(id=>_switchFieldUnit(id,'m'));
+  // Temperatures: °F -> °C
+  ['Thi','Tho','Tci'].forEach(id=>_switchFieldUnit(id,'°C'));
+  // Fouling: ft²hF/BTU -> m²K/W
+  ['Rfo','Rfi'].forEach(id=>_switchFieldUnit(id,'m²K/W'));
+}
+
+/* ════════════════════════════════════════
+   PER-FIELD UNIT CONVERSION
+   prevUnit stores the last known unit for each field so we can
+   first convert the displayed value back to SI, then to the new unit.
+════════════════════════════════════════ */
+const prevUnit={};
+
+// Returns the SI value of `v` that is currently displayed in unit `fromUnit`
+function toSIValue(fieldId, v, fromUnit){
+  switch(fromUnit){
+    // Length
+    case 'm':   return v;
+    case 'mm':  return v/1000;
+    case 'cm':  return v/100;
+    case 'ft':  return v/3.28084;
+    case 'in':  return v/39.3701;
+    // Mass flow
+    case 'kg/s': return v;
+    case 'kg/h': return v/3600;
+    case 'lb/h': return v*0.453592/3600;
+    // Density
+    case 'kg/m³': return v;
+    case 'lb/ft³': return v*16.0185;
+    case 'g/cm³':  return v*1000;
+    // Dynamic viscosity
+    case 'Pa·s': return v;
+    case 'cP':   return v/1000;
+    case 'lb/fth': return v/2419.09;
+    // Heat capacity
+    case 'J/kgK':   return v;
+    case 'kJ/kgK':  return v*1000;
+    case 'BTU/lbF': return v*4186.8;
+    // Temperature — SI base is °C
+    case '\u00b0C': return v;
+    case '\u00b0F': return (v-32)*5/9;
+    // Fouling resistance — SI base is m²·K/W
+    case 'm\u00b2K/W':     return v;
+    case 'ft\u00b2hF/BTU': return v/5.678;
+    default: return v;
+  }
+}
+
+// Returns the value in `toUnit` given an SI value
+function fromSIValue(fieldId, vSI, toUnit){
+  switch(toUnit){
+    // Length
+    case 'm':   return vSI;
+    case 'mm':  return vSI*1000;
+    case 'cm':  return vSI*100;
+    case 'ft':  return vSI*3.28084;
+    case 'in':  return vSI*39.3701;
+    // Mass flow
+    case 'kg/s': return vSI;
+    case 'kg/h': return vSI*3600;
+    case 'lb/h': return vSI/0.453592*3600;
+    // Density
+    case 'kg/m³': return vSI;
+    case 'lb/ft³': return vSI/16.0185;
+    case 'g/cm³':  return vSI/1000;
+    // Dynamic viscosity
+    case 'Pa·s': return vSI;
+    case 'cP':   return vSI*1000;
+    case 'lb/fth': return vSI*2419.09;
+    // Heat capacity
+    case 'J/kgK':   return vSI;
+    case 'kJ/kgK':  return vSI/1000;
+    case 'BTU/lbF': return vSI/4186.8;
+    // Temperature — vSI is °C
+    case '\u00b0C': return vSI;
+    case '\u00b0F': return vSI*9/5+32;
+    // Fouling resistance — vSI is m²·K/W
+    case 'm\u00b2K/W':     return vSI;
+    case 'ft\u00b2hF/BTU': return vSI*5.678;
+    default: return vSI;
+  }
+}
+
+function convertUnit(fieldId, selectEl){
+  const newUnit = selectEl.value;
+  const oldUnit = prevUnit[fieldId] || selectEl.options[0].value; // fallback to first option = SI base
+  const inputEl = document.getElementById(fieldId);
+  if(!inputEl) return;
+  const currentVal = parseFloat(inputEl.value);
+  if(isNaN(currentVal)){prevUnit[fieldId]=newUnit; return;}
+  // Convert: displayed value (in oldUnit) → SI → new display value (in newUnit)
+  const siVal   = toSIValue(fieldId, currentVal, oldUnit);
+  const newVal  = fromSIValue(fieldId, siVal, newUnit);
+  // Choose a sensible number of decimal places
+  const decimals = newVal===0 ? 4 : Math.max(0, 4 - Math.floor(Math.log10(Math.abs(newVal))));
+  inputEl.value = newVal.toFixed(Math.min(decimals, 8));
+  prevUnit[fieldId] = newUnit;
+}
+
+/* ════════════════════════════════════════
+   METHOD
+════════════════════════════════════════ */
+// Per-method input snapshots: { kern: {fieldId: value, ...}, delaware: {...} }
+const methodSnapshots = { kern: null, delaware: null };
+
+function _snapshotInputs(){
+  const snap = {};
+  ALL_INPUT_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if(el) snap[id] = el.value;
+  });
+  snap['__prevUnit'] = JSON.stringify(prevUnit);
+  snap['__unitSys']  = unitSys;
+  return snap;
+}
+
+function _restoreSnapshot(snap){
+  if(!snap) return;
+  // Restore unit selectors first
+  ALL_INPUT_IDS.filter(id => id.startsWith('usel-')).forEach(id => {
+    const el = document.getElementById(id);
+    if(el && snap[id] != null) el.value = snap[id];
+  });
+  // Rebuild prevUnit
+  if(snap['__prevUnit']){
+    try{
+      const saved = JSON.parse(snap['__prevUnit']);
+      Object.keys(prevUnit).forEach(k => delete prevUnit[k]);
+      Object.keys(saved).forEach(k => { prevUnit[k] = saved[k]; });
+    }catch(e){}
+  }
+  // Restore value inputs
+  ALL_INPUT_IDS.filter(id => !id.startsWith('usel-')).forEach(id => {
+    const el = document.getElementById(id);
+    if(el && snap[id] != null) el.value = snap[id];
+  });
+  // Restore unit system toggle visually (no re-conversion — values already saved correctly)
+  if(snap['__unitSys']){
+    unitSys = snap['__unitSys'];
+    const u = unitSys;
+    document.getElementById('usi').className = 'unit-btn' + (u === 'si' ? ' active' : '');
+    document.getElementById('uimp').className = 'unit-btn' + (u === 'imperial' ? ' active' : '');
+    document.getElementById('unit-lbl') && (document.getElementById('unit-lbl').textContent = u === 'si' ? 'SI' : 'British');
+  }
+}
+
+function setMethod(m){
+  // 1. Save current method's inputs before switching
+  if(activeMethod) methodSnapshots[activeMethod] = _snapshotInputs();
+
+  activeMethod = m;
+  document.getElementById('bk').className = 'm-btn' + (m === 'kern' ? ' ak' : '');
+  document.getElementById('bd').className = 'm-btn' + (m === 'delaware' ? ' ad' : '');
+  const ds = document.getElementById('del-sec');
+  ds.style.opacity = m === 'delaware' ? '1' : '0.4';
+  ds.style.pointerEvents = m === 'delaware' ? 'auto' : 'none';
+  document.getElementById('active-lbl') && (document.getElementById('active-lbl').textContent = m === 'kern' ? 'Kern' : 'Delaware');
+
+  // 2. If this method has a saved snapshot, restore it — otherwise load the default preset
+  if(methodSnapshots[m]){
+    _restoreSnapshot(methodSnapshots[m]);
+  } else {
+    const preset = m === 'kern' ? PRESETS.ex51 : PRESETS.ex61;
+    Object.keys(preset).forEach(id => { const el = document.getElementById(id); if(el) el.value = preset[id]; });
+    // Reset prevUnit and unit selectors for a clean preset load
+    ALL_INPUT_IDS.filter(id => !id.startsWith('usel-')).forEach(id => delete prevUnit[id]);
+    ALL_INPUT_IDS.filter(id => id.startsWith('usel-')).forEach(id => { const el = document.getElementById(id); if(el) el.selectedIndex = 0; });
+    unitSys = 'si';
+    document.getElementById('usi').className = 'unit-btn active';
+    document.getElementById('uimp').className = 'unit-btn';
+    document.getElementById('unit-lbl') && (document.getElementById('unit-lbl').textContent = 'SI');
+  }
+
+  // 3. Save to localStorage
+  saveInputs();
+}
+
+/* ════════════════════════════════════════
+   TABS
+════════════════════════════════════════ */
+function showTab(name){
+  const tabs=['overview','diagram','thermal','charts','steps','jfactors','report','split','iterations','compare','optimizer','sensitivity'];
+  // Highlight matching nav button by text content
+  document.querySelectorAll('.tbtn').forEach(b=>{
+    const map={'overview':'Overview','diagram':'HX Diagram','thermal':'Thermal','charts':'Charts','steps':'Step-by-Step','jfactors':'J-Factors','report':'Report Card','split':'Split View','iterations':'Design Summary'};
+    b.classList.toggle('active', map[name]&&b.textContent.trim().includes(map[name].split(' ')[0])||false);
+  });
+  // Show/hide panels
+  tabs.forEach(t=>{
+    const el=document.getElementById('tab-'+t);
+    if(el) el.classList.toggle('active',t===name);
+  });
+  // Redraw canvas tabs
+  setTimeout(()=>{
+    if(name==='charts'&&lastK&&lastD) drawCharts(lastK,lastD);
+    if(name==='thermal'){
+      const el=document.getElementById('tab-thermal');
+      if(el&&el.innerHTML.trim()===''&&(lastD||lastK)){
+        el.innerHTML=renderThermal(lastD||lastK);
+      }
+      setTimeout(()=>safeTempChart(lastD||lastK),100);
+    }
+    if(name==='sensitivity') drawSensCharts();
+  },60);
+}
+
+const showLdr=v=>document.getElementById('ldr').classList.toggle('show',v);
+
+/* ════════════════════════════════════════
+   KERN ENGINE
+════════════════════════════════════════ */
+function kernCalc(p){
+  const r={};
+
+  // ── Shell-side flow area (SI equivalent of as = ds·C'·B/144·PT) ──
+  r.As=(p.PT-p.Do)*p.Ds*p.B/p.PT;
+  r.Gs=p.mo_s/r.As;
+
+  // ── Equivalent diameter De ──
+  r.De=p.layout==='square'
+    ?4*(p.PT**2-Math.PI*p.Do**2/4)/(Math.PI*p.Do)
+    :4*(0.5*p.PT**2*Math.sin(Math.PI/3)-Math.PI*p.Do**2/8)/(Math.PI*p.Do/2);
+
+  r.Re_s=r.De*r.Gs/p.mu_s;
+  r.Pr_s=p.Pr_s; // Pr directly from input; k_s = Cp_s*mu_s/Pr_s
+
+  // ── Shell-side ho using book jH correlation (Fig 3.12) ──
+  // jH = 0.5(1 + B/ds)(0.08·Re^0.6821 + 0.7·Re^0.1772)
+  const BoverDs=p.B/p.Ds;
+  r.jH=0.5*(1+BoverDs)*(0.08*Math.pow(r.Re_s,0.6821)+0.7*Math.pow(r.Re_s,0.1772));
+  r.ho=r.jH*(p.k_s/r.De)*Math.pow(r.Pr_s,1/3);
+
+  // ── Number of baffles ──
+  r.nb=Math.max(Math.floor(p.L/p.B)-1,1);
+
+  // ── Shell-side ΔP using book friction factor (Eqs 5.8-5.11) ──
+  // f1 for B/ds=1.0, f2 for B/ds=0.2 (ds in inches for curve fit)
+  const ds_in=p.Ds*39.3701; // convert to inches for correlation
+  let f1,f2;
+  if(r.Re_s>=1000){
+    f1=(0.0076+0.000166*ds_in)*Math.pow(r.Re_s,-0.125);
+    f2=(0.0016+5.8e-5*ds_in)*Math.pow(r.Re_s,-0.157);
+  } else {
+    f1=Math.exp(0.092*(Math.log(r.Re_s))**2-1.48*Math.log(r.Re_s)-0.000526*ds_in**2+0.0478*ds_in-0.338);
+    f2=Math.exp(0.123*(Math.log(r.Re_s))**2-1.78*Math.log(r.Re_s)-0.00132*ds_in**2+0.0678*ds_in-1.34);
+  }
+  // f = 144{f1 - 1.25(1-B/ds)(f1-f2)} — convert ft²/in² → dimensionless for SI use
+  const fs=144*(f1-1.25*(1-BoverDs)*(f1-f2));
+  // ΔP in Pa: convert book imperial formula to SI
+  // Book: ΔPf = f·G²·ds·(nb+1)/(7.5e12·de·s·φ) [psi, imperial]
+  // SI equivalent: ΔPf = fs·Gs²·Ds·(nb+1)/(2·ρ·De)
+  r.dP_shell=(fs*r.Gs**2*p.Ds*(r.nb+1))/(2*p.rho_s*r.De);
+
+  // ── Tube-side Re ──
+  const At=(Math.PI/4)*p.Di**2*(p.nt/p.np);
+  r.Gt=p.mo_t/At;
+  r.Re_t=4*p.mo_t*(p.np/p.nt)/(Math.PI*p.Di*p.mu_t); // book: Re=4ṁ(np/nt)/(π·Di·μ)
+  r.Pr_t=p.Pr_t; // Pr directly from input; k_t = Cp_t*mu_t/Pr_t
+
+  // ── Tube-side hi using book Nu correlations ──
+  let Nu_t;
+  if(r.Re_t>=1e4){
+    // Book: Nu = 0.023·Re^0.8·Pr^(1/3)·(φ=1)
+    Nu_t=0.023*Math.pow(r.Re_t,0.8)*Math.pow(r.Pr_t,1/3);
+  } else if(r.Re_t>2100){
+    // Book transition: Nu = 0.116·[Re^(2/3)-125]·Pr^(1/3)·[1+(D/L)^(2/3)]
+    Nu_t=0.116*(Math.pow(r.Re_t,2/3)-125)*Math.pow(r.Pr_t,1/3)*(1+Math.pow(p.Di/p.L,2/3));
+  } else {
+    // Book laminar: Nu = 1.86·[Re·Pr·D/L]^(1/3)
+    Nu_t=1.86*Math.pow(r.Re_t*r.Pr_t*p.Di/p.L,1/3);
+  }
+  r.hi=(p.k_t/p.Di)*Nu_t;
+
+  // ── Tube-side ΔP using book friction factor ──
+  // Book: f = 0.4137·Re^(-0.2585)
+  const ft=0.4137*Math.pow(r.Re_t,-0.2585);
+  // Book: ΔPf = f·np·L·G²/(7.5e12·Di·s·φ) [psi, imperial]
+  // SI: ΔPt = ft·(L/Di)·Gt²/ρ·np  (Darcy-Weisbach equivalent)
+  r.dP_tube=ft*(p.L/p.Di)*r.Gt**2/p.rho_t*p.np;
+
+  // ── Overall U ──
+  const kw=50, wall=p.Do*Math.log(p.Do/p.Di)/(2*kw);
+  r.Uc=1/(p.Do/(r.hi*p.Di)+wall+1/r.ho);
+  const RD=p.Rfi*(p.Do/p.Di)+p.Rfo;
+  r.U=1/(1/r.Uc+RD);
+  r.A_total=Math.PI*p.Do*p.L*p.nt;
+  r.method='Kern'; r.p=p; return r;
+}
+
+/* ════════════════════════════════════════
+   DELAWARE ENGINE
+════════════════════════════════════════ */
+function delawareCalc(p){
+  const r={};
+  const ang={square:0,triangular:30,rotated_square:45};
+  const th=ang[p.layout]||0;
+  const PT_eff=th===0?p.PT:p.PT*Math.cos(th*Math.PI/180);
+  r.PT_eff=PT_eff;
+  r.Sm=p.B*((p.Ds-p.Dotl)+(p.Dotl-p.Do)/PT_eff*(p.PT-p.Do));
+  const Dctl=p.Dotl-p.Do;
+  const ac=Math.max(-1,Math.min(1,p.Ds*(1-2*p.Bc)/Dctl));
+  const tctl=2*Math.acos(ac);
+  r.Fc=1+(1/Math.PI)*(Math.sin(tctl)-tctl);
+  r.Fw=(tctl-Math.sin(tctl))/(2*Math.PI);
+  r.Stb=0.5*Math.PI*p.Do*.4e-3*p.nt*(1+r.Fc);
+  const ads=Math.max(-1,Math.min(1,1-2*p.Bc));
+  const tds=2*Math.acos(ads);
+  const dsb=(0.8+0.002*(p.Ds*1000))*1e-3;
+  r.Ssb=p.Ds*dsb*(Math.PI-.5*tds);
+  r.Sb=p.B*(p.Ds-p.Dotl);
+  r.Sw=Math.max((1/8)*p.Ds**2*(tds-Math.sin(tds))-(1/4)*p.nt*r.Fw*Math.PI*p.Do**2,1e-6);
+  r.rs=r.Ssb/(r.Ssb+r.Stb); r.rl=(r.Ssb+r.Stb)/r.Sm;
+  r.Nc=Math.max(p.Ds*(1-2*p.Bc)/PT_eff,1); r.rss=p.Nss/r.Nc;
+  const G=p.mo_s/r.Sm; r.G=G;
+  r.Re_s=p.Do*G/p.mu_s; r.Pr_s=p.Pr_s;
+  const PT_Do=p.PT/p.Do;
+  const jT={square:[[1e5,1e4,.370,-.395,1.187,.370],[1e4,1e3,.107,-.266,1.187,.370],[1e3,100,.408,-.460,1.187,.370],[100,10,.900,-.631,1.187,.370],[10,0,.970,-.667,1.187,.370]],triangular:[[1e5,1e4,.321,-.388,1.450,.519],[1e4,1e3,.321,-.388,1.450,.519],[1e3,100,.593,-.477,1.450,.519],[100,10,1.360,-.657,1.450,.519],[10,0,1.400,-.667,1.450,.519]],rotated_square:[[1e5,1e4,.370,-.396,1.930,.500],[1e4,1e3,.370,-.396,1.930,.500],[1e3,100,.730,-.500,1.930,.500],[100,10,.498,-.656,1.930,.500],[10,0,1.550,-.667,1.930,.500]]};
+  const fT={square:[[1e5,1e4,.391,-.148,6.30,.378],[1e4,1e3,.0815,.022,6.30,.378],[1e3,100,6.090,-.602,6.30,.378],[100,10,32.100,-.963,6.30,.378],[10,0,35.000,-1.000,6.30,.378]],triangular:[[1e5,1e4,.372,-.123,7.00,.500],[1e4,1e3,.486,-.152,7.00,.500],[1e3,100,4.570,-.476,7.00,.500],[100,10,45.100,-.973,7.00,.500],[10,0,48.000,-1.000,7.00,.500]],rotated_square:[[1e5,1e4,.303,-.126,6.59,.520],[1e4,1e3,.333,-.136,6.59,.520],[1e3,100,3.500,-.476,6.59,.520],[100,10,26.200,-.913,6.59,.520],[10,0,32.000,-1.000,6.59,.520]]};
+  const getC=(tbl,Re)=>{for(const row of tbl){if(Re>=row[1])return row.slice(2);}return tbl[tbl.length-1].slice(2);};
+  const [a1,a2,a3,a4]=getC(jT[p.layout]||jT.square,r.Re_s);
+  r.j_ideal=a1*Math.pow(1.33/PT_Do,a3/(1+.14*Math.pow(r.Re_s,a4)))*Math.pow(r.Re_s,a2);
+  r.h_ideal=r.j_ideal*p.Cp_s*G/Math.pow(r.Pr_s,2/3);
+  r.Jc=.55+.72*r.Fc;
+  r.Jl=.44*(1-r.rs)+(1-.44*(1-r.rs))*Math.exp(-2.2*r.rl);
+  const Cj=r.Re_s<100?1.35:1.25;
+  r.Jb=r.rss<.5?Math.exp(-Cj*(r.Sb/r.Sm)*(1-Math.pow(2*r.rss,1/3))):1.0;
+  r.Js=1.0;
+  const Ncw=Math.max(.8*p.Bc*p.Ds/PT_eff,1), Nct=(p.nb+1)*(r.Nc+Ncw);
+  r.Jr=r.Re_s<=20?Math.pow(10/Nct,.18):r.Re_s>=100?1.0:Math.pow(10/Nct,.18)+(1-Math.pow(10/Nct,.18))*(r.Re_s-20)/80;
+  r.J_product=r.Jc*r.Jl*r.Jb*r.Js*r.Jr; r.design_ok=r.J_product>=.5;
+  r.ho=r.h_ideal*r.J_product; r.Ncw=Ncw; r.Nct=Nct;
+  const At=(Math.PI/4)*p.Di**2*(p.nt/p.np);
+  r.Gt=p.mo_t/At; r.Re_t=p.Di*r.Gt/p.mu_t; r.Pr_t=p.Pr_t;
+  r.hi=r.Re_t>2300?(p.k_t/p.Di)*.023*Math.pow(r.Re_t,.8)*Math.pow(r.Pr_t,.4):(p.k_t/p.Di)*1.86*Math.pow(r.Re_t*r.Pr_t*p.Di/p.L,1/3);
+  const [b1,b2,b3,b4]=getC(fT[p.layout]||fT.square,r.Re_s);
+  const fi=b1*Math.pow(1.33/PT_Do,b3/(1+.14*Math.pow(r.Re_s,b4)))*Math.pow(r.Re_s,b2);
+  r.dP_ideal=2*fi*r.Nc*G**2/p.rho_s;
+  const pe=.8-.15*(1+r.rs);
+  r.RL=Math.exp(-1.33*(1+r.rs)*Math.pow(r.rl,pe));
+  const CR=r.Re_s<100?4.5:3.7;
+  r.RB=r.rss<.5?Math.exp(-CR*(r.Sb/r.Sm)*(1-Math.pow(2*r.rss,1/3))):1.0; r.RS=1.0;
+  r.dP_c=(p.nb-1)*r.dP_ideal*r.RL*r.RB;
+  r.dP_w=p.nb*(2+.6*Ncw)*p.mo_s**2/(2*p.rho_s*r.Sm*r.Sw)*r.RL;
+  r.dP_e=2*r.dP_ideal*(1+Ncw/r.Nc)*r.RB*r.RS;
+  r.dP_shell=r.dP_c+r.dP_w+r.dP_e;
+  const kw=50,wall=p.Do*Math.log(p.Do/p.Di)/(2*kw);
+  r.U=1/(1/r.ho+p.Rfo+wall+p.Rfi*(p.Do/p.Di)+p.Do/(r.hi*p.Di));
+  r.A_total=Math.PI*p.Do*p.L*p.nt; r.method='Delaware'; r.p=p; return r;
+}
+
+/* ════════════════════════════════════════
+   RENDER OVERVIEW
+════════════════════════════════════════ */
+
+/* ════════════════════════════════════════
+   FEATURE 7 — WHAT CHANGED INDICATOR
+════════════════════════════════════════ */
+function renderChangedBanner(newRes, oldRes){
+  if(!oldRes) return '';
+  const metrics=[
+    {label:'Overall U',    nv:newRes.U,              ov:oldRes.U,              unit:'W/m²K', fmt:1},
+    {label:'Shell h_o',    nv:newRes.ho,             ov:oldRes.ho,             unit:'W/m²K', fmt:1},
+    {label:'Tube h_i',     nv:newRes.hi,             ov:oldRes.hi,             unit:'W/m²K', fmt:1},
+    {label:'Shell ΔP',     nv:newRes.dP_shell/1000,  ov:oldRes.dP_shell/1000,  unit:'kPa',   fmt:2},
+    {label:'Re Shell',     nv:newRes.Re_s,            ov:oldRes.Re_s,           unit:'',      fmt:0},
+  ];
+  const rows=metrics.map(m=>{
+    const diff=((m.nv-m.ov)/m.ov*100);
+    const isUp=diff>0.5, isDown=diff<-0.5;
+    const arrow=isUp?'↑':isDown?'↓':'→';
+    const cls=isUp?'up':isDown?'down':'same';
+    const label=(m.label==='Shell ΔP'&&isUp)?'down':(m.label==='Shell ΔP'&&isDown)?'up':cls; // ΔP: lower is better
+    return `<div class="change-row">
+      <span>${m.label}</span>
+      <span style="display:flex;align-items:center;gap:8px">
+        <span style="color:var(--text3);font-family:'Fira Code',monospace;font-size:.72rem">${m.ov.toFixed(m.fmt)} ${m.unit}</span>
+        <span>→</span>
+        <span style="font-family:'Fira Code',monospace;font-size:.78rem;font-weight:600;color:var(--text)">${m.nv.toFixed(m.fmt)} ${m.unit}</span>
+        <span class="changed-badge ${label}">${arrow} ${Math.abs(diff).toFixed(1)}%</span>
+      </span>
+    </div>`;
+  }).join('');
+  return `<div class="change-banner">
+    <div class="change-banner-title">⟳ What Changed vs Previous Calculation</div>
+    ${rows}
+  </div>`;
+}
+
+function renderOverview(res,m){
+  const isD=m==='delaware', kd=isD?'d':'k', vc=isD?'vg':'vc';
+  // ── Design Checklist ──
+  const t=calcThermal(res);
+  const checks=[
+    {label:'Shell-side flow regime', ok:res.Re_s>4000, pass:`Re=${Math.round(res.Re_s)} — Turbulent ✓`, fail:`Re=${Math.round(res.Re_s)} — Laminar/Transition ⚠`},
+    {label:'Tube-side flow regime',  ok:res.Re_t>4000, pass:`Re=${Math.round(res.Re_t)} — Turbulent ✓`, fail:`Re=${Math.round(res.Re_t)} — Check correlation ⚠`},
+    {label:'Heat transfer area',     ok:t.A_actual>=t.A_req, pass:`A=${t.A_actual.toFixed(2)}m² ≥ ${t.A_req.toFixed(2)}m² required ✓`, fail:`A=${t.A_actual.toFixed(2)}m² < ${t.A_req.toFixed(2)}m² needed ✗`},
+    {label:'Shell-side ΔP',          ok:res.dP_shell/1000<70, pass:`${(res.dP_shell/1000).toFixed(2)} kPa — Acceptable ✓`, fail:`${(res.dP_shell/1000).toFixed(2)} kPa — Too high ✗`},
+    ...(isD?[
+      {label:'J-factor product',   ok:res.J_product>=.5, pass:`${res.J_product.toFixed(4)} ≥ 0.5 ✓`, fail:`${res.J_product.toFixed(4)} < 0.5 — Redesign ✗`},
+      {label:'Leakage factor Jl',  ok:res.Jl>=.6, pass:`Jl=${res.Jl.toFixed(3)} ≥ 0.6 ✓`, fail:`Jl=${res.Jl.toFixed(3)} < 0.6 — High leakage ⚠`},
+    ]:[]),
+  ];
+  const allPass = checks.every(c=>c.ok);
+  const score = checks.filter(c=>c.ok).length;
+  const checkHTML = checks.map(c=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;background:${c.ok?'rgba(6,214,160,.06)':'rgba(239,35,60,.06)'};border:1px solid ${c.ok?'rgba(6,214,160,.2)':'rgba(239,35,60,.2)'}">
+      <div style="font-size:1rem;flex-shrink:0">${c.ok?'✅':'❌'}</div>
+      <div style="flex:1">
+        <div style="font-size:.76rem;font-weight:600;color:var(--text)">${c.label}</div>
+        <div style="font-family:'Fira Code',monospace;font-size:.65rem;color:${c.ok?'var(--green)':'var(--red)'}">${c.ok?c.pass:c.fail}</div>
+      </div>
+    </div>`).join('');
+
+  return `
+  <!-- DESIGN CHECKLIST -->
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:16px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div style="font-family:'Fira Code',monospace;font-size:.62rem;letter-spacing:2px;color:${allPass?'var(--green)':'var(--gold)'};text-transform:uppercase">Design Checklist — ${score}/${checks.length} Passed</div>
+      <div style="font-family:'Fira Code',monospace;font-size:.75rem;font-weight:700;padding:4px 14px;border-radius:8px;background:${allPass?'rgba(6,214,160,.12)':'rgba(255,214,10,.12)'};color:${allPass?'var(--green)':'var(--gold)'}">${allPass?'ALL GOOD':'REVIEW NEEDED'}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">${checkHTML}</div>
+  </div>
+  <div class="slabel" style="color:${isD?'var(--green)':'var(--cyan)'}">${isD?'Delaware':'Kern'} — Key Results</div>
+  <div class="kg"><div class="kc ${kd}"><div class="ktag">Shell-Side h_o</div><div class="kval ${vc}">${res.ho.toFixed(1)}</div><div class="kunit">W / m²·K</div></div>
+  <div class="kc ${kd}"><div class="ktag">Tube-Side h_i</div><div class="kval ${vc}">${res.hi.toFixed(1)}</div><div class="kunit">W / m²·K</div></div>
+  <div class="kc gr"><div class="ktag">Overall U</div><div class="kval vg">${res.U.toFixed(1)}</div><div class="kunit">W / m²·K</div></div></div>
+  <div class="kg k4"><div class="kc go"><div class="ktag">Heat Transfer Area</div><div class="kval vgo">${res.A_total.toFixed(2)}</div><div class="kunit">m²</div></div>
+  <div class="kc ${kd}"><div class="ktag">Shell ΔP</div><div class="kval ${vc}">${(res.dP_shell/1000).toFixed(2)}</div><div class="kunit">kPa</div></div>
+  <div class="kc ${kd}"><div class="ktag">Re Shell</div><div class="kval ${res.Re_s>4000?'vg':'vgo'}">${Math.round(res.Re_s||0)}</div><div class="kunit">${res.Re_s>4000?'✓ Turbulent':'⚠ Transition'}</div></div>
+  <div class="kc ${kd}"><div class="ktag">Re Tube</div><div class="kval ${res.Re_t>4000?'vg':'vgo'}">${Math.round(res.Re_t||0)}</div><div class="kunit">${res.Re_t>4000?'✓ Turbulent':'⚠ Transition'}</div></div></div>
+  <div class="kg k4">
+  <div class="kc ${kd}"><div class="ktag">Nu Shell (Nu_s)</div><div class="kval ${vc}">${(res.ho*(res.De||res.p.Do)/res.p.k_s).toFixed(2)}</div><div class="kunit">Nusselt — shell side</div></div>
+  <div class="kc ${kd}"><div class="ktag">Nu Tube (Nu_t)</div><div class="kval ${vc}">${(res.hi*res.p.Di/res.p.k_t).toFixed(2)}</div><div class="kunit">Nusselt — tube side</div></div>
+  <div class="kc go"><div class="ktag">Pr Shell</div><div class="kval vgo">${res.Pr_s.toFixed(3)}</div><div class="kunit">Prandtl — shell side</div></div>
+  <div class="kc go"><div class="ktag">Pr Tube</div><div class="kval vgo">${res.Pr_t.toFixed(3)}</div><div class="kunit">Prandtl — tube side</div></div></div>
+  ${isD?`<div class="kwide"><div><div class="ktag" style="margin-bottom:4px">J-Factor Product  Jc × Jl × Jb × Js × Jr</div><div class="kval ${res.J_product>=.5?'vg':'vr'}" style="font-size:2rem">${res.J_product.toFixed(4)}</div><div class="kunit">${res.J_product>=.5?'✓ Acceptable — product ≥ 0.5':'✗ Redesign — product < 0.5'}</div></div><div class="sbadge ${res.design_ok?'g':'r'}" style="font-size:.85rem;padding:10px 20px">${res.design_ok?'PASS':'FAIL'}</div></div>
+  <div class="kg"><div class="kc mg"><div class="ktag">h_ideal</div><div class="kval vm">${res.h_ideal.toFixed(1)}</div><div class="kunit">W / m²·K (uncorrected)</div></div>
+  <div class="kc d"><div class="ktag">Correction Retained</div><div class="kval vg">${(res.J_product*100).toFixed(1)}%</div><div class="kunit">of ideal h</div></div>
+  <div class="kc d"><div class="ktag">ΔP Breakdown</div><div class="kval vg">${(res.dP_c/1000).toFixed(2)}</div><div class="kunit">kPa central baffles</div></div></div>`:''}`;
+}
+
+/* ════════════════════════════════════════
+   RENDER HX DIAGRAM (SVG)
+════════════════════════════════════════ */
+function renderDiagram(p){
+  const nb=Math.min(p.nb||6,8);
+  const W=820,H=420,sX=80,sY=80,sW=660,sH=200;
+  const bs=sW/(nb+1);
+  const nR=5,nC=9,tRx=sW/(nC+1),tRy=sH/(nR+1),tR=7;
+  const hotC='#ef5350',coldC='#00e5ff',bafC='#c77dff',tubeC='#ffd60a',dimC='#3d5470',txtC='#8b949e',lblC='#e6edf3';
+
+  let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;border-radius:12px;background:#0d1117">
+  <defs>
+    <linearGradient id="dg-sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1c2128"/><stop offset="100%" stop-color="#161b22"/></linearGradient>
+    <linearGradient id="dg-ht" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="rgba(239,83,80,.22)"/><stop offset="100%" stop-color="rgba(239,83,80,.04)"/></linearGradient>
+    <marker id="arr-h" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="${hotC}"/></marker>
+    <marker id="arr-c" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="${coldC}"/></marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="${W/2}" y="26" fill="${lblC}" font-size="12" font-family="Fira Code" text-anchor="middle" font-weight="600">SHELL &amp; TUBE HEAT EXCHANGER — LONGITUDINAL CROSS-SECTION</text>
+  <text x="${W/2}" y="44" fill="${dimC}" font-size="9" font-family="Fira Code" text-anchor="middle">Ds=${(p.Ds*1000).toFixed(0)}mm · Do=${(p.Do*1000).toFixed(0)}mm · Di=${(p.Di*1000).toFixed(0)}mm · PT=${(p.PT*1000).toFixed(1)}mm · L=${p.L.toFixed(2)}m · nt=${p.nt} · nb=${nb}</text>
+
+  <!-- Shell body -->
+  <rect x="${sX}" y="${sY}" width="${sW}" height="${sH}" rx="5" fill="url(#dg-sh)" stroke="#30363d" stroke-width="2.5"/>
+  <!-- Shell fluid fill (hot) -->
+  <rect x="${sX+2}" y="${sY+2}" width="${sW-4}" height="${sH-4}" rx="4" fill="url(#dg-ht)"/>
+
+  <!-- Left header -->
+  <rect x="${sX-40}" y="${sY-10}" width="42" height="${sH+20}" rx="6" fill="#1c2128" stroke="#30363d" stroke-width="1.5"/>
+  <text x="${sX-19}" y="${sY+sH/2-8}" fill="${coldC}" font-size="8" font-family="Fira Code" text-anchor="middle">TUBE</text>
+  <text x="${sX-19}" y="${sY+sH/2+4}" fill="${coldC}" font-size="8" font-family="Fira Code" text-anchor="middle">SIDE IN</text>
+
+  <!-- Right header -->
+  <rect x="${sX+sW-2}" y="${sY-10}" width="42" height="${sH+20}" rx="6" fill="#1c2128" stroke="#30363d" stroke-width="1.5"/>
+  <text x="${sX+sW+19}" y="${sY+sH/2-8}" fill="${coldC}" font-size="8" font-family="Fira Code" text-anchor="middle">TUBE</text>
+  <text x="${sX+sW+19}" y="${sY+sH/2+4}" fill="${coldC}" font-size="8" font-family="Fira Code" text-anchor="middle">SIDE OUT</text>`;
+
+  // Tubes
+  for(let r=1;r<=nR;r++){
+    const ty=sY+r*tRy;
+    for(let c=1;c<=nC;c++){
+      const tx=sX+c*tRx;
+      s+=`<circle cx="${tx}" cy="${ty}" r="${tR}" fill="#0d1117" stroke="${tubeC}" stroke-width="1.4"/>`;
+      s+=`<circle cx="${tx}" cy="${ty}" r="${tR-2.5}" fill="rgba(0,229,255,.08)" stroke="${coldC}" stroke-width=".6" opacity=".6"/>`;
+    }
+    // Cold flow dashes
+    s+=`<line x1="${sX+10}" y1="${ty}" x2="${sX+sW-10}" y2="${ty}" stroke="${coldC}" stroke-width=".5" stroke-dasharray="5 5" opacity=".2"/>`;
+  }
+
+  // Baffles
+  for(let i=1;i<=nb;i++){
+    const bx=sX+i*bs;
+    const isT=i%2===0;
+    const by1=isT?sY:sY+sH*.3, by2=isT?sY+sH*.7:sY+sH;
+    s+=`<rect x="${bx-3}" y="${by1}" width="7" height="${by2-by1}" rx="2" fill="${bafC}" opacity=".9"/>`;
+    // Zigzag hot flow arrow between baffles
+    const ax=bx-bs/2, goUp=i%2===1;
+    const ay1=goUp?sY+sH-24:sY+24, ay2=goUp?sY+24:sY+sH-24;
+    s+=`<path d="M${ax},${ay1} C${ax+bs*.2},${ay1} ${ax-bs*.2},${ay2} ${ax},${ay2}" fill="none" stroke="${hotC}" stroke-width="1.2" stroke-dasharray="4 3" opacity=".45" marker-end="url(#arr-h)"/>`;
+    // Label first baffle
+    if(i===1) s+=`<text x="${bx}" y="${sY+sH+16}" fill="${bafC}" font-size="8" font-family="Fira Code" text-anchor="middle">Baffle</text>`;
+  }
+
+  // Shell inlet nozzle (top)
+  const nX=sX+bs*.6;
+  s+=`<rect x="${nX-16}" y="${sY-36}" width="32" height="38" rx="4" fill="#1c2128" stroke="${hotC}" stroke-width="1.5"/>`;
+  s+=`<line x1="${nX}" y1="${sY-2}" x2="${nX}" y2="${sY+4}" stroke="${hotC}" stroke-width="1.5" marker-end="url(#arr-h)"/>`;
+  s+=`<text x="${nX}" y="${sY-40}" fill="${hotC}" font-size="8" font-family="Fira Code" text-anchor="middle">Hot Fluid In</text>`;
+  s+=`<text x="${nX}" y="${sY-50}" fill="${hotC}" font-size="7.5" font-family="Fira Code" text-anchor="middle">SHELL INLET</text>`;
+
+  // Shell outlet nozzle (bottom)
+  const oX=sX+sW-bs*.6;
+  s+=`<rect x="${oX-16}" y="${sY+sH-2}" width="32" height="38" rx="4" fill="#1c2128" stroke="${hotC}" stroke-width="1.5"/>`;
+  s+=`<line x1="${oX}" y1="${sY+sH+36}" x2="${oX}" y2="${sY+sH+44}" stroke="${hotC}" stroke-width="1.5" marker-end="url(#arr-h)"/>`;
+  s+=`<text x="${oX}" y="${sY+sH+56}" fill="${hotC}" font-size="8" font-family="Fira Code" text-anchor="middle">Hot Fluid Out</text>`;
+  s+=`<text x="${oX}" y="${sY+sH+66}" fill="${hotC}" font-size="7.5" font-family="Fira Code" text-anchor="middle">SHELL OUTLET</text>`;
+
+  // Tube-side cold arrows
+  s+=`<line x1="${sX-78}" y1="${sY+sH/2}" x2="${sX-42}" y2="${sY+sH/2}" stroke="${coldC}" stroke-width="2" marker-end="url(#arr-c)"/>`;
+  s+=`<text x="${sX-90}" y="${sY+sH/2-6}" fill="${coldC}" font-size="8" font-family="Fira Code" text-anchor="middle">Cold In</text>`;
+  s+=`<line x1="${sX+sW+42}" y1="${sY+sH/2}" x2="${sX+sW+78}" y2="${sY+sH/2}" stroke="${coldC}" stroke-width="2" marker-end="url(#arr-c)"/>`;
+  s+=`<text x="${sX+sW+90}" y="${sY+sH/2-6}" fill="${coldC}" font-size="8" font-family="Fira Code" text-anchor="middle">Cold Out</text>`;
+
+  // Dimension lines
+  const dimY=sY+sH+90;
+  s+=`<line x1="${sX}" y1="${dimY}" x2="${sX+sW}" y2="${dimY}" stroke="${dimC}" stroke-width="1"/>`;
+  s+=`<line x1="${sX}" y1="${dimY-5}" x2="${sX}" y2="${dimY+5}" stroke="${dimC}" stroke-width="1"/>`;
+  s+=`<line x1="${sX+sW}" y1="${dimY-5}" x2="${sX+sW}" y2="${dimY+5}" stroke="${dimC}" stroke-width="1"/>`;
+  s+=`<text x="${sX+sW/2}" y="${dimY+14}" fill="${dimC}" font-size="9" font-family="Fira Code" text-anchor="middle">L = ${p.L.toFixed(3)} m</text>`;
+  // Ds vertical dim
+  const dvX=sX-62;
+  s+=`<line x1="${dvX}" y1="${sY}" x2="${dvX}" y2="${sY+sH}" stroke="${dimC}" stroke-width="1"/>`;
+  s+=`<line x1="${dvX-4}" y1="${sY}" x2="${dvX+4}" y2="${sY}" stroke="${dimC}" stroke-width="1"/>`;
+  s+=`<line x1="${dvX-4}" y1="${sY+sH}" x2="${dvX+4}" y2="${sY+sH}" stroke="${dimC}" stroke-width="1"/>`;
+  s+=`<text x="${dvX-10}" y="${sY+sH/2+4}" fill="${dimC}" font-size="9" font-family="Fira Code" text-anchor="middle" transform="rotate(-90,${dvX-10},${sY+sH/2})">Ds=${(p.Ds*1000).toFixed(0)}mm</text>`;
+
+  // Legend
+  const legY=H-18;
+  const leg=[
+    {c:hotC,  l:`Hot fluid (shell-side) — enters top, zigzags via baffles`},
+    {c:coldC, l:`Cold fluid (tube-side) — counter-current through tubes`},
+    {c:bafC,  l:`Baffles (${nb}) — force cross-flow`},
+    {c:tubeC, l:`Tubes (${p.nt}, Do=${(p.Do*1000).toFixed(0)}mm)`},
+  ];
+  leg.forEach((item,i)=>{
+    const lx=20+i*202;
+    s+=`<circle cx="${lx+5}" cy="${legY}" r="3.5" fill="${item.c}"/>`;
+    s+=`<text x="${lx+13}" y="${legY+4}" fill="${txtC}" font-size="7.5" font-family="Fira Code">${item.l}</text>`;
+  });
+
+  s+=`</svg>`;
+  return `<div class="slabel">HX Engineering Diagram — Longitudinal Cross-Section</div><div class="dw" style="padding:0;overflow:hidden;background:transparent;border:none">${s}</div>`;
+}
+
+
+function renderCharts(kern, del){
+  return `
+  <div class="slabel">Performance Charts</div>
+  <div class="chart-wrap">
+    <div class="chart-title">Heat Transfer Coefficients — Kern vs Delaware (W/m²·K)</div>
+    <canvas id="chartHT" height="180"></canvas>
+  </div>
+  <div class="sens-row">
+    <div class="chart-wrap">
+      <div class="chart-title">Pressure Drop Breakdown — Delaware (kPa)</div>
+      <canvas id="chartDP" height="200"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-title">Correction Factors — Delaware</div>
+      <canvas id="chartJ" height="200"></canvas>
+    </div>
+  </div>
+  <div class="chart-wrap">
+    <div class="chart-title">Sensitivity: U vs Baffle Spacing (Delaware)</div>
+    <canvas id="chartSens" height="180"></canvas>
+  </div>`;
+}
+
+function drawCharts(kern, del){
+  // ─ Chart 1: HT Bar chart ─
+  const c1=document.getElementById('chartHT');
+  if(!c1)return;
+  const ctx1=c1.getContext('2d');
+  c1.width=c1.offsetWidth; c1.height=180;
+  const W=c1.width, H=c1.height, pad=50;
+  const bars=[
+    {label:'ho Kern',val:kern.ho,color:'#00e5ff'},
+    {label:'ho Del.',val:del.ho,color:'#06d6a0'},
+    {label:'hi',val:kern.hi,color:'#ffd60a'},
+    {label:'h_ideal',val:del.h_ideal,color:'#c77dff'},
+    {label:'U Kern',val:kern.U,color:'#4361ee'},
+    {label:'U Del.',val:del.U,color:'#ff6b35'},
+  ];
+  const mx=Math.max(...bars.map(b=>b.val))*1.1;
+  const bw=(W-pad*2)/bars.length*.65, gap=(W-pad*2)/bars.length;
+  ctx1.clearRect(0,0,W,H);
+  // Grid lines
+  for(let i=0;i<=4;i++){
+    const y=H-pad-(H-pad*2)*i/4;
+    ctx1.strokeStyle='rgba(37,58,87,.5)';ctx1.lineWidth=1;
+    ctx1.beginPath();ctx1.moveTo(pad,y);ctx1.lineTo(W-10,y);ctx1.stroke();
+    ctx1.fillStyle='#3d5470';ctx1.font='10px Fira Code';ctx1.textAlign='right';
+    ctx1.fillText((mx*i/4).toFixed(0),pad-5,y+4);
+  }
+  bars.forEach((b,i)=>{
+    const x=pad+i*gap+(gap-bw)/2;
+    const bh=(b.val/mx)*(H-pad*2);
+    const y=H-pad-bh;
+    // Gradient bar
+    const grd=ctx1.createLinearGradient(0,y,0,H-pad);
+    grd.addColorStop(0,b.color); grd.addColorStop(1,b.color+'33');
+    ctx1.fillStyle=grd;
+    ctx1.beginPath();
+    ctx1.roundRect?ctx1.roundRect(x,y,bw,bh,4):ctx1.rect(x,y,bw,bh);
+    ctx1.fill();
+    // Value
+    ctx1.fillStyle=b.color;ctx1.font='bold 10px Fira Code';ctx1.textAlign='center';
+    ctx1.fillText(b.val.toFixed(0),x+bw/2,y-5);
+    // Label
+    ctx1.fillStyle='#4a6080';ctx1.font='9px Fira Code';
+    ctx1.fillText(b.label,x+bw/2,H-8);
+  });
+
+  // ─ Chart 2: DP Donut ─
+  const c2=document.getElementById('chartDP');
+  if(!c2)return;
+  const ctx2=c2.getContext('2d');
+  c2.width=c2.offsetWidth; c2.height=200;
+  const W2=c2.width,H2=200,cx=W2/2,cy=H2/2,R=72,r=44;
+  const dps=[
+    {label:'Central ΔPc',val:del.dP_c/1000,color:'#00e5ff'},
+    {label:'Window ΔPw',val:del.dP_w/1000,color:'#06d6a0'},
+    {label:'Entry/Exit ΔPe',val:del.dP_e/1000,color:'#c77dff'},
+  ];
+  const total=dps.reduce((s,d)=>s+d.val,0);
+  let angle=-Math.PI/2;
+  ctx2.clearRect(0,0,W2,H2);
+  dps.forEach(d=>{
+    const sweep=(d.val/total)*2*Math.PI;
+    ctx2.beginPath();ctx2.moveTo(cx,cy);ctx2.arc(cx,cy,R,angle,angle+sweep);ctx2.closePath();
+    ctx2.fillStyle=d.color;ctx2.fill();
+    ctx2.beginPath();ctx2.arc(cx,cy,r,0,2*Math.PI);ctx2.fillStyle='#0e1623';ctx2.fill();
+    angle+=sweep;
+  });
+  ctx2.fillStyle='#8fa8c0';ctx2.font='bold 11px Fira Code';ctx2.textAlign='center';
+  ctx2.fillText(total.toFixed(2),cx,cy+4);ctx2.font='9px Fira Code';ctx2.fillText('kPa total',cx,cy+16);
+  // Legend
+  dps.forEach((d,i)=>{
+    const lx=10,ly=H2-55+i*18;
+    ctx2.fillStyle=d.color;ctx2.fillRect(lx,ly,10,10);
+    ctx2.fillStyle='#8fa8c0';ctx2.font='9px Fira Code';ctx2.textAlign='left';
+    ctx2.fillText(`${d.label}: ${d.val.toFixed(3)} kPa`,lx+14,ly+9);
+  });
+
+  // ─ Chart 3: J Factors Radar-style bar ─
+  const c3=document.getElementById('chartJ');
+  if(!c3)return;
+  const ctx3=c3.getContext('2d');
+  c3.width=c3.offsetWidth; c3.height=200;
+  const W3=c3.width,H3=200,pd=40;
+  const jfs=[{n:'Jc',v:del.Jc},{n:'Jl',v:del.Jl},{n:'Jb',v:del.Jb},{n:'Js',v:del.Js},{n:'Jr',v:del.Jr}];
+  const bw3=(W3-pd*2)/jfs.length*.6,gap3=(W3-pd*2)/jfs.length;
+  ctx3.clearRect(0,0,W3,H3);
+  // 0.5 threshold line
+  const thresh=(H3-pd)-(.5)*(H3-pd*2);
+  ctx3.setLineDash([4,4]);ctx3.strokeStyle='rgba(239,35,60,.5)';ctx3.lineWidth=1;
+  ctx3.beginPath();ctx3.moveTo(pd,thresh);ctx3.lineTo(W3-10,thresh);ctx3.stroke();
+  ctx3.setLineDash([]);
+  ctx3.fillStyle='rgba(239,35,60,.5)';ctx3.font='9px Fira Code';ctx3.textAlign='left';
+  ctx3.fillText('min 0.5',pd+2,thresh-4);
+  jfs.forEach((j,i)=>{
+    const x=pd+i*gap3+(gap3-bw3)/2;
+    const bh=j.v*(H3-pd*2);
+    const y=(H3-pd)-bh;
+    const col=j.v>=.8?'#06d6a0':j.v>=.6?'#ffd60a':'#ef233c';
+    const grd=ctx3.createLinearGradient(0,y,0,H3-pd);
+    grd.addColorStop(0,col);grd.addColorStop(1,col+'33');
+    ctx3.fillStyle=grd;
+    ctx3.beginPath();
+    ctx3.roundRect?ctx3.roundRect(x,y,bw3,bh,4):ctx3.rect(x,y,bw3,bh);
+    ctx3.fill();
+    ctx3.fillStyle=col;ctx3.font='bold 10px Fira Code';ctx3.textAlign='center';
+    ctx3.fillText(j.v.toFixed(3),x+bw3/2,y-5);
+    ctx3.fillStyle='#4a6080';ctx3.font='9px Fira Code';
+    ctx3.fillText(j.n,x+bw3/2,H3-8);
+  });
+
+  // ─ Chart 4: Sensitivity U vs B ─
+  const c4=document.getElementById('chartSens');
+  if(!c4)return;
+  const ctx4=c4.getContext('2d');
+  c4.width=c4.offsetWidth; c4.height=180;
+  const W4=c4.width,H4=180,pd4=50;
+  const p={...del.p};
+  const Bvals=[], Uvals_k=[], Uvals_d=[];
+  const B0=p.B;
+  for(let i=0;i<=20;i++){
+    const Bi=B0*.5+i*(B0)/20;
+    p.B=Bi;
+    try{ const rk=kernCalc(p); Uvals_k.push(rk.U); }catch{Uvals_k.push(0);}
+    try{ const rd=delawareCalc(p); Uvals_d.push(rd.U); }catch{Uvals_d.push(0);}
+    Bvals.push(Bi*1000);
+  }
+  p.B=B0;
+  const allU=[...Uvals_k,...Uvals_d].filter(v=>v>0);
+  const uMin=Math.min(...allU)*.9, uMax=Math.max(...allU)*1.1;
+  ctx4.clearRect(0,0,W4,H4);
+  // Grid
+  for(let i=0;i<=4;i++){
+    const y=H4-pd4-(H4-pd4*2)*i/4;
+    ctx4.strokeStyle='rgba(37,58,87,.5)';ctx4.lineWidth=1;
+    ctx4.beginPath();ctx4.moveTo(pd4,y);ctx4.lineTo(W4-10,y);ctx4.stroke();
+    ctx4.fillStyle='#3d5470';ctx4.font='9px Fira Code';ctx4.textAlign='right';
+    ctx4.fillText((uMin+(uMax-uMin)*i/4).toFixed(0),pd4-5,y+4);
+  }
+  // X axis labels
+  [0,5,10,15,20].forEach(i=>{
+    const x=pd4+i*(W4-pd4-10)/20;
+    ctx4.fillStyle='#3d5470';ctx4.font='9px Fira Code';ctx4.textAlign='center';
+    ctx4.fillText(Bvals[i].toFixed(0)+'mm',x,H4-8);
+  });
+  // Lines
+  [[Uvals_k,'#00e5ff'],[Uvals_d,'#06d6a0']].forEach(([vals,col])=>{
+    ctx4.beginPath();ctx4.strokeStyle=col;ctx4.lineWidth=2;
+    vals.forEach((v,i)=>{
+      const x=pd4+i*(W4-pd4-10)/20;
+      const y=(H4-pd4)-(v-uMin)/(uMax-uMin)*(H4-pd4*2);
+      i===0?ctx4.moveTo(x,y):ctx4.lineTo(x,y);
+    });
+    ctx4.stroke();
+  });
+  // Legend
+  ctx4.fillStyle='#00e5ff';ctx4.fillRect(W4-130,10,10,3);ctx4.fillStyle='#8fa8c0';ctx4.font='9px Fira Code';ctx4.textAlign='left';ctx4.fillText('Kern',W4-116,14);
+  ctx4.fillStyle='#06d6a0';ctx4.fillRect(W4-130,22,10,3);ctx4.fillStyle='#8fa8c0';ctx4.fillText('Delaware',W4-116,26);
+  ctx4.fillStyle='#3d5470';ctx4.font='9px Fira Code';ctx4.textAlign='center';ctx4.fillText('Baffle Spacing B (mm)',W4/2,H4-1);
+}
+
+/* ════════════════════════════════════════
+   RENDER STEP-BY-STEP
+════════════════════════════════════════ */
+function renderSteps(res, m){
+  const isD=m==='delaware', sc=isD?'sd':'sk', rc=isD?'rd':'rk';
+  const p=res.p;
+  const steps=isD?[
+    {n:'Step 1',t:'Cross-flow Area (Sm)',
+     f:`Sm = B × [(Ds − Dotl) + (Dotl − Do)/(PT_eff) × (PT − Do)]\nSm = ${p.B.toFixed(4)} × [(${p.Ds.toFixed(4)} − ${p.Dotl.toFixed(4)}) + (${(p.Dotl-p.Do).toFixed(4)})/${res.PT_eff.toFixed(4)} × (${(p.PT-p.Do).toFixed(4)})]`,
+     r:`Sm = ${(res.Sm*1e4).toFixed(4)} cm²`},
+    {n:'Step 2',t:'Tube-to-Baffle Leakage Area (Stb)',
+     f:`δtb = 0.4 mm (TEMA)\nFc = 1 + (1/π)(sin θctl − θctl) = ${res.Fc.toFixed(4)}\nStb = 0.5 × π × Do × δtb × nt × (1 + Fc)\nStb = 0.5 × π × ${p.Do.toFixed(4)} × 0.0004 × ${p.nt} × (1 + ${res.Fc.toFixed(4)})`,
+     r:`Stb = ${(res.Stb*1e4).toFixed(4)} cm²`},
+    {n:'Step 3',t:'Shell-to-Baffle Leakage Area (Ssb)',
+     f:`δsb = 0.8 + 0.002×Ds(mm) = ${(res.p.Ds*1000*0.002+0.8).toFixed(3)} mm\nθds = 2 cos⁻¹(1 − 2Bc) = ${(2*Math.acos(1-2*p.Bc)).toFixed(4)} rad\nSsb = Ds × δsb × (π − 0.5 × θds)`,
+     r:`Ssb = ${(res.Ssb*1e4).toFixed(4)} cm²`},
+    {n:'Step 4',t:'Ratios & Mass Velocity',
+     f:`rs = Ssb/(Ssb+Stb) = ${res.rs.toFixed(4)}\nrl = (Ssb+Stb)/Sm = ${res.rl.toFixed(4)}\nrss = Nss/Nc = ${res.rss.toFixed(4)}\nG = ṁs/Sm = ${p.mo_s.toFixed(3)}/${res.Sm.toFixed(5)}`,
+     r:`G = ${res.G.toFixed(2)} kg/m²·s`},
+    {n:'Step 5',t:'Reynolds Number & j-factor',
+     f:`Re = Do × G / μs = ${p.Do} × ${res.G.toFixed(2)} / ${p.mu_s}\nj_ideal = a1 × (1.33/(PT/Do))^a × Re^a2 = ${res.j_ideal.toFixed(5)}\nh_ideal = j × Cp × G / Pr^(2/3)`,
+     r:`Re = ${res.Re_s.toFixed(0)},  h_ideal = ${res.h_ideal.toFixed(2)} W/m²K`},
+    {n:'Step 6',t:'Correction Factors',
+     f:`Jc = 0.55 + 0.72×Fc = ${res.Jc.toFixed(4)}\nJl = 0.44(1−rs) + [1−0.44(1−rs)]×exp(−2.2rl) = ${res.Jl.toFixed(4)}\nJb = exp[−Cj(Sb/Sm)(1−∛(2rss))] = ${res.Jb.toFixed(4)}\nJs = 1.000 (equal spacing)\nJr = 1.000 (Re > 100)`,
+     r:`J product = ${res.J_product.toFixed(4)} ${res.design_ok?'≥ 0.5 ✓':'< 0.5 ✗'}`},
+    {n:'Step 7',t:'Final Shell-Side h_o',
+     f:`ho = h_ideal × (Jc × Jl × Jb × Js × Jr)\nho = ${res.h_ideal.toFixed(2)} × ${res.J_product.toFixed(4)}`,
+     r:`ho = ${res.ho.toFixed(2)} W/m²·K`},
+    {n:'Step 8',t:'Overall Heat Transfer Coefficient U',
+     f:`1/U = 1/ho + Rfo + (Do·ln(Do/Di))/(2kw) + Rfi·(Do/Di) + Do/(hi·Di)\nhi = ${res.hi.toFixed(2)} W/m²K (tube-side)`,
+     r:`U = ${res.U.toFixed(2)} W/m²·K`},
+  ]:[
+    {n:'Step 1',t:'Shell-side Flow Area (As)',
+     f:`As = (PT − Do) × Ds × B / PT\nAs = (${p.PT.toFixed(4)} − ${p.Do.toFixed(4)}) × ${p.Ds.toFixed(4)} × ${p.B.toFixed(4)} / ${p.PT.toFixed(4)}`,
+     r:`As = ${(res.As*1e4).toFixed(4)} cm²`},
+    {n:'Step 2',t:'Equivalent Diameter (De)',
+     f:`Square layout:\nDe = 4×(PT² − π×Do²/4) / (π×Do)\nDe = 4×(${p.PT.toFixed(4)}² − π×${p.Do.toFixed(4)}²/4) / (π×${p.Do.toFixed(4)})`,
+     r:`De = ${(res.De*1000).toFixed(4)} mm`},
+    {n:'Step 3',t:'Shell-side Reynolds Number',
+     f:`Gs = ṁs / As = ${p.mo_s.toFixed(3)} / ${res.As.toFixed(6)}\nRe = De × Gs / μs = ${(res.De).toFixed(5)} × ${res.Gs.toFixed(2)} / ${p.mu_s}`,
+     r:`Re = ${res.Re_s.toFixed(0)}  ${res.Re_s>4000?'(Turbulent ✓)':'(Transition ⚠)'}`},
+    {n:'Step 4',t:'Shell-side h_o (Kern correlation)',
+     f:`Pr = Cp × μ / k = ${p.Cp_s} × ${p.mu_s} / ${p.k_s} = ${res.Pr_s.toFixed(3)}\nho = (k/De) × 0.36 × Re^0.55 × Pr^(1/3)\nho = (${p.k_s}/${(res.De).toFixed(5)}) × 0.36 × ${res.Re_s.toFixed(0)}^0.55 × ${res.Pr_s.toFixed(3)}^(1/3)`,
+     r:`ho = ${res.ho.toFixed(2)} W/m²·K`},
+    {n:'Step 5',t:'Tube-side h_i (Dittus-Boelter)',
+     f:`Re_t = Di × Gt / μt = ${res.Re_t.toFixed(0)}\nPr_t = ${res.Pr_t.toFixed(3)}\nhi = (k/Di) × 0.023 × Re^0.8 × Pr^0.4`,
+     r:`hi = ${res.hi.toFixed(2)} W/m²·K`},
+    {n:'Step 6',t:'Overall Heat Transfer Coefficient U',
+     f:`1/U = 1/ho + Rfo + (Do·ln(Do/Di))/(2kw) + Rfi·(Do/Di) + Do/(hi·Di)\n= 1/${res.ho.toFixed(2)} + ${p.Rfo} + wall + ${p.Rfi}×(${p.Do}/${p.Di}) + ${p.Do}/(${res.hi.toFixed(2)}×${p.Di})`,
+     r:`U = ${res.U.toFixed(2)} W/m²·K`},
+  ];
+
+  return `<div class="slabel" style="color:${isD?'var(--green)':'var(--cyan)'}">${isD?'Delaware':'Kern'} — Step-by-Step Calculation</div>`+
+    steps.map(s=>`<div class="step-card ${sc}">
+      <div class="step-num">${s.n}</div>
+      <div class="step-title">${s.t}</div>
+      <div class="step-formula">${s.f.replace(/\n/g,'<br/>')}</div>
+      <div class="step-result ${rc}">${s.r}</div>
+    </div>`).join('');
+}
+
+/* ════════════════════════════════════════
+   RENDER J-FACTORS
+════════════════════════════════════════ */
+function renderJFactors(res){
+  const fs=[{n:'Jc',v:res.Jc,d:'Window'},{n:'Jl',v:res.Jl,d:'Leakage'},{n:'Jb',v:res.Jb,d:'Bypass'},{n:'Js',v:res.Js,d:'Spacing'},{n:'Jr',v:res.Jr,d:'Laminar'}];
+  const cl=v=>v>=.8?'ok':v>=.6?'warn':'bad';
+  const co=v=>v>=.8?'var(--green)':v>=.6?'var(--gold)':'var(--red)';
+  const lb=v=>v>=.8?'GOOD':v>=.6?'CAUTION':'LOW';
+  const cards=fs.map(f=>`<div class="jcard ${cl(f.v)}"><div class="jname" style="color:${co(f.v)}">${f.n}</div><div class="jval" style="color:${co(f.v)}">${f.v.toFixed(3)}</div><div class="jdesc">${f.d}</div><div class="jtrack"><div class="jfill ${cl(f.v)}" style="width:${Math.min(f.v*100,100).toFixed(0)}%"></div></div><div class="jbadge ${cl(f.v)}">${lb(f.v)}</div></div>`).join('');
+  const pass=res.J_product>=.5;
+  const eq=`<div class="jeq"><span style="color:var(--text2)">h = h_ideal ×</span><span class="jev">${res.Jc.toFixed(3)}</span><span class="jeo">×</span><span class="jev">${res.Jl.toFixed(3)}</span><span class="jeo">×</span><span class="jev">${res.Jb.toFixed(3)}</span><span class="jeo">×</span><span class="jev">${res.Js.toFixed(3)}</span><span class="jeo">×</span><span class="jev">${res.Jr.toFixed(3)}</span><span class="jeo">=</span><span class="jer ${pass?'pass':'fail'}">${res.J_product.toFixed(4)}</span><span style="color:${pass?'var(--green)':'var(--red)'};font-size:.72rem">${pass?'≥ 0.5 ✓':'< 0.5 ✗'}</span></div>`;
+  const verd=`<div class="verd ${pass?'pass':'fail'}"><div class="vi">${pass?'✅':'⚠️'}</div><div><div class="vtitle ${pass?'pass':'fail'}">${pass?'Design Criterion Met':'Improvement Required'}</div><div class="vbody">Product = ${res.J_product.toFixed(4)} — threshold is ≥ 0.5</div>${!pass?`<div class="vtip">→ Reduce clearances &nbsp;|&nbsp; Add sealing strips &nbsp;|&nbsp; Optimize baffle spacing</div>`:''}</div></div>`;
+  const fas=`<div class="slabel mag" style="margin-top:20px">Flow Areas</div><div class="fg-grid">${[['Sm','Cross-flow',res.Sm*1e4],['Stb','Tube-Baf.',res.Stb*1e4],['Ssb','Shell-Baf.',res.Ssb*1e4],['Sb','Bypass',res.Sb*1e4],['Sw','Window',res.Sw*1e4]].map(([n,d,v])=>`<div class="fa"><div class="faname">${n}</div><div class="faval">${v.toFixed(3)}</div><div class="faunit">cm² — ${d}</div></div>`).join('')}</div>`;
+  return `<div class="slabel green">Delaware Correction Factors</div><div class="jg">${cards}</div>${eq}${verd}${fas}`;
+}
+
+/* ════════════════════════════════════════
+   RENDER COMPARISON
+════════════════════════════════════════ */
+function renderCompare(kern,del){
+  const ps=[{l:'Shell-Side h_o',k:kern.ho,d:del.ho,u:'W/m²K'},{l:'Tube-Side h_i',k:kern.hi,d:del.hi,u:'W/m²K'},{l:'Overall U',k:kern.U,d:del.U,u:'W/m²K'},{l:'Shell ΔP',k:kern.dP_shell/1000,d:del.dP_shell/1000,u:'kPa'},{l:'Heat Area',k:kern.A_total,d:del.A_total,u:'m²'}];
+  const bars=ps.map(p=>{
+    const mx=Math.max(p.k,p.d,.001),wk=(p.k/mx*100).toFixed(1),wd=(p.d/mx*100).toFixed(1);
+    const diff=((p.d-p.k)/p.k*100),dcls=Math.abs(diff)<1?'neu':diff>0?'pos':'neg';
+    return `<div class="cmpc"><div class="cmph"><div class="cmptitle">${p.l}</div><div class="cmpdelta ${dcls}">${diff>0?'+':''}${diff.toFixed(1)}%  Delaware vs Kern</div></div><div class="brow"><div class="blbl k">KERN</div><div class="btrack"><div class="bfill k" style="width:${wk}%"></div></div><div class="bnum k">${p.k.toFixed(2)} ${p.u}</div></div><div class="brow"><div class="blbl d">DELAWARE</div><div class="btrack"><div class="bfill d" style="width:${wd}%"></div></div><div class="bnum d">${p.d.toFixed(2)} ${p.u}</div></div></div>`;
+  }).join('');
+  const rows=[['ho (W/m²K)',kern.ho.toFixed(1),del.ho.toFixed(1)],['h_ideal (W/m²K)','—',del.h_ideal.toFixed(1)],['hi (W/m²K)',kern.hi.toFixed(1),del.hi.toFixed(1)],['Overall U',kern.U.toFixed(1),del.U.toFixed(1)],['Shell ΔP (kPa)',(kern.dP_shell/1000).toFixed(2),(del.dP_shell/1000).toFixed(2)],['Re Shell',Math.round(kern.Re_s)+'',Math.round(del.Re_s)+''],['J Product','—',del.J_product.toFixed(4)],['Design OK?','—',del.design_ok?'✅ Yes':'❌ No']];
+  return `<div class="slabel">Visual Comparison</div>${bars}<div class="slabel" style="margin-top:20px">Summary Table</div><div class="twrap"><table class="rtbl"><thead><tr><th>Parameter</th><th style="color:var(--cyan)">Kern</th><th style="color:var(--green)">Delaware</th></tr></thead><tbody>${rows.map(([n,k,d])=>`<tr><td class="tl">${n}</td><td class="tc">${k}</td><td class="tg">${d}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+/* ════════════════════════════════════════
+   RENDER REPORT CARD
+════════════════════════════════════════ */
+function renderIterations(res){
+  const p=res.p, isD=res.method==='Delaware';
+  const t=calcThermal(res);
+  const ok=t.A_actual>=t.A_req;
+  const flowS=res.Re_s>4000?'Turbulent':'Transitional';
+  const flowT=res.Re_t>4000?'Turbulent':'Transitional';
+
+  function row(label,value,unit,note,good){
+    const nc=good===true?'var(--green)':good===false?'var(--red)':'var(--text3)';
+    return '<tr><td class="tl" style="font-weight:500">'+label+'</td><td class="tc">'+value+'</td><td class="td">'+unit+'</td><td style="font-size:.68rem;color:'+nc+'">'+note+'</td></tr>';
+  }
+
+  const geomRows=
+    row('Shell ID (Ds)', p.Ds.toFixed(4), 'm', '', null)+
+    row('Tube OD (Do)', p.Do.toFixed(4), 'm', '', null)+
+    row('Tube ID (Di)', p.Di.toFixed(4), 'm', '', null)+
+    row('Tube Pitch (PT)', p.PT.toFixed(5), 'm', p.layout==='square'?'Square':'Triangular', null)+
+    row('Baffle Spacing (B)', p.B.toFixed(4), 'm', '', null)+
+    row('Length (L)', p.L.toFixed(3), 'm', '', null)+
+    row('No. of Tubes', p.nt, '—', '', null)+
+    row('Tube Passes', p.np, '—', '', null)+
+    row('Heat Transfer Area', res.A_total.toFixed(3), 'm²', '', null);
+
+  const htRows=
+    row('Shell-side Re', res.Re_s.toFixed(0), '—', flowS, res.Re_s>4000)+
+    row('Tube-side Re', res.Re_t.toFixed(0), '—', flowT, res.Re_t>4000)+
+    row('Shell-side Pr', res.Pr_s.toFixed(3), '—', '', null)+
+    row('Tube-side Pr', res.Pr_t.toFixed(3), '—', '', null)+
+    row('Nu Shell', (res.ho*(res.De||p.Do)/p.k_s).toFixed(2), '—', 'Nusselt number', null)+
+    row('Nu Tube', (res.hi*p.Di/p.k_t).toFixed(2), '—', 'Nusselt number', null)+
+    row('Shell-side h_o', res.ho.toFixed(2), 'W/m²·K', res.ho>400?'Good':'Low', res.ho>400)+
+    row('Tube-side h_i', res.hi.toFixed(2), 'W/m²·K', res.hi>300?'Good':'Low', res.hi>300)+
+    (isD?row('h_ideal', res.h_ideal.toFixed(2), 'W/m²·K', 'Before corrections', null):'')+
+    (isD?row('J-Factor Product', res.J_product.toFixed(4), '—', res.J_product>=.5?'≥ 0.5 ✓':'< 0.5 ✗', res.J_product>=.5):'')+
+    row('Overall U', res.U.toFixed(2), 'W/m²·K', 'Key design parameter', null)+
+    row('Rfo + Rfi', (p.Rfo+p.Rfi).toFixed(5), 'm²·K/W', 'Total fouling', null);
+
+  const thermalRows=
+    row('Heat Duty Q', (t.Q/1000).toFixed(3), 'kW', '', null)+
+    row('LMTD', t.LMTD.toFixed(3), '°C', 'Log mean ΔT', null)+
+    row('F Correction', t.F.toFixed(4), '—', t.F>=0.8?'Good ✓':'Check passes', t.F>=0.8)+
+    row('T hot in (shell)', t.Thi.toFixed(1), '°C', '', null)+
+    row('T hot out (shell)', t.Tho.toFixed(1), '°C', '', null)+
+    row('T cold in (tube)', t.Tci.toFixed(1), '°C', '', null)+
+    row('T cold out (calc)', t.Tco.toFixed(2), '°C', 'Calculated', null)+
+    row('Required Area', t.A_req.toFixed(3), 'm²', 'Q/(U·F·LMTD)', null)+
+    row('Actual Area', t.A_actual.toFixed(3), 'm²', 'π·Do·L·nt', null)+
+    row('Area Margin', ((t.A_actual-t.A_req)/t.A_req*100).toFixed(1)+'%', '—', ok?'Sufficient ✓':'Insufficient ✗', ok)+
+    row('Shell ΔP', (res.dP_shell/1000).toFixed(3), 'kPa', res.dP_shell/1000<70?'Acceptable ✓':'High ✗', res.dP_shell/1000<70);
+
+  const th='<thead><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr></thead>';
+
+  return '<div class="slabel">Design Summary — '+res.method+' Method</div>'+
+    '<div class="kg" style="margin-bottom:14px">'+
+      '<div class="kc k"><div class="ktag">Method</div><div class="kval vc" style="font-size:1.1rem">'+res.method+'</div><div class="kunit">Calculation method</div></div>'+
+      '<div class="kc gr"><div class="ktag">Overall U</div><div class="kval vg">'+res.U.toFixed(1)+'</div><div class="kunit">W / m²·K</div></div>'+
+      '<div class="kc go"><div class="ktag">Heat Duty Q</div><div class="kval vgo">'+(t.Q/1000).toFixed(2)+'</div><div class="kunit">kW</div></div>'+
+    '</div>'+
+    '<div class="slabel muted" style="margin-bottom:10px">Geometry</div>'+
+    '<div class="twrap" style="margin-bottom:16px"><table class="rtbl">'+th+'<tbody>'+geomRows+'</tbody></table></div>'+
+    '<div class="slabel muted" style="margin-bottom:10px">Heat Transfer Coefficients</div>'+
+    '<div class="twrap" style="margin-bottom:16px"><table class="rtbl">'+th+'<tbody>'+htRows+'</tbody></table></div>'+
+    '<div class="slabel muted" style="margin-bottom:10px">Thermal & Pressure Drop</div>'+
+    '<div class="twrap" style="margin-bottom:16px"><table class="rtbl">'+th+'<tbody>'+thermalRows+'</tbody></table></div>';
+}
+
+function drawIterChart(res){}
+
+function renderSplitView(k,d){
+  function makePanel(res,m){
+    const isD=m==='delaware', col=isD?'var(--green)':'var(--cyan)';
+    const jBits=isD?
+      '<div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:8px">'+
+        '<div style="font-size:.56rem;letter-spacing:1.5px;color:var(--text3);text-transform:uppercase;margin-bottom:6px">J Product</div>'+
+        '<div style="font-family:\'Fira Code\',monospace;font-size:1.4rem;font-weight:700;color:'+(res.J_product>=.5?'var(--green)':'var(--red)')+';margin-bottom:6px">'+res.J_product.toFixed(4)+'</div>'+
+        '<div style="display:flex;gap:5px;flex-wrap:wrap">'+
+          [['Jc',res.Jc],['Jl',res.Jl],['Jb',res.Jb],['Js',res.Js],['Jr',res.Jr]].map(function(nv){
+            return '<span style="font-family:\'Fira Code\',monospace;font-size:.6rem;padding:2px 7px;border-radius:6px;background:rgba(6,214,160,.1);color:var(--green)">'+nv[0]+'='+nv[1].toFixed(3)+'</span>';
+          }).join('')+
+        '</div>'+
+      '</div>' : '';
+    return '<div style="flex:1;min-width:270px">'+
+      '<div style="font-family:\'Fira Code\',monospace;font-size:.65rem;letter-spacing:2px;color:'+col+';text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid '+col+'40">'+(isD?'◈ Delaware Method':'⬡ Kern Method')+'</div>'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">'+
+        [['h_o',res.ho.toFixed(1),'W/m²K'],['h_i',res.hi.toFixed(1),'W/m²K'],['U',res.U.toFixed(1),'W/m²K'],['ΔP',(res.dP_shell/1000).toFixed(2),'kPa']].map(function(nuArr){
+          return '<div style="background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px;border-top:2px solid '+col+'40">'+
+            '<div style="font-size:.55rem;letter-spacing:1.5px;color:var(--text3);text-transform:uppercase;margin-bottom:5px">'+nuArr[0]+'</div>'+
+            '<div style="font-family:\'Fira Code\',monospace;font-size:1.3rem;font-weight:600;color:'+col+'">'+nuArr[1]+'</div>'+
+            '<div style="font-size:.58rem;color:var(--text3)">'+nuArr[2]+'</div>'+
+          '</div>';
+        }).join('')+
+      '</div>'+
+      jBits+
+      '<div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px">'+
+        '<div style="font-size:.56rem;letter-spacing:1.5px;color:var(--text3);text-transform:uppercase;margin-bottom:6px">Reynolds Numbers</div>'+
+        '<div style="font-family:\'Fira Code\',monospace;font-size:.76rem;color:var(--text2);line-height:1.9">'+
+          'Shell: <span style="color:'+col+'">'+Math.round(res.Re_s)+'</span> &nbsp; '+(res.Re_s>4000?'<span style="color:var(--green)">Turbulent ✓</span>':'<span style="color:var(--gold)">Transition ⚠</span>')+'<br>'+
+          'Tube: <span style="color:'+col+'">'+Math.round(res.Re_t)+'</span> &nbsp; '+(res.Re_t>4000?'<span style="color:var(--green)">Turbulent ✓</span>':'<span style="color:var(--gold)">Transition ⚠</span>')+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  }
+
+  var diffRows=[['ho',k.ho.toFixed(1),d.ho.toFixed(1)],['hi',k.hi.toFixed(1),d.hi.toFixed(1)],
+    ['U',k.U.toFixed(2),d.U.toFixed(2)],['ΔP kPa',(k.dP_shell/1000).toFixed(2),(d.dP_shell/1000).toFixed(2)]].map(function(r){
+    var diff=((parseFloat(r[2])-parseFloat(r[1]))/parseFloat(r[1])*100);
+    return '<tr><td class="tl">'+r[0]+'</td><td class="tc">'+r[1]+'</td><td class="tg">'+r[2]+'</td>'+
+      '<td class="'+(Math.abs(diff)<1?'td':diff>0?'tg':'tr')+'">'+(diff>0?'+':'')+diff.toFixed(1)+'%</td></tr>';
+  }).join('');
+
+  return '<div class="slabel">Split View — Kern vs Delaware</div>'+
+    '<div style="display:flex;gap:16px;flex-wrap:wrap">'+makePanel(k,'kern')+'<div style="width:1px;background:var(--border2);flex-shrink:0"></div>'+makePanel(d,'delaware')+'</div>'+
+    '<div class="divider"></div>'+
+    '<div class="slabel">Difference Table</div>'+
+    '<div class="twrap"><table class="rtbl"><thead><tr><th>Parameter</th><th style="color:var(--cyan)">Kern</th><th style="color:var(--green)">Delaware</th><th>Δ%</th></tr></thead><tbody>'+diffRows+'</tbody></table></div>';
+}
+
+function renderReport(kern, del){
+  const checks=[
+    {icon:'🌊',label:'Shell-side Flow Regime',detail:`Re = ${Math.round(del.Re_s)} (Shell)`,pass:del.Re_s>4000,passMsg:'Turbulent — good heat transfer',failMsg:'Laminar/Transition — consider design change'},
+    {icon:'🔧',label:'Tube-side Flow Regime',detail:`Re = ${Math.round(del.Re_t)} (Tube)`,pass:del.Re_t>4000,passMsg:'Turbulent — Dittus-Boelter valid',failMsg:'Laminar — Sieder-Tate used, check accuracy'},
+    {icon:'✅',label:'Delaware J-Factor Product',detail:`Jc×Jl×Jb×Js×Jr = ${del.J_product.toFixed(4)}`,pass:del.J_product>=0.5,passMsg:'≥ 0.5 — design acceptable',failMsg:'< 0.5 — redesign required'},
+    {icon:'💧',label:'Shell-side Pressure Drop',detail:`ΔP = ${(del.dP_shell/1000).toFixed(2)} kPa`,pass:del.dP_shell/1000<70,passMsg:'Within acceptable range (< 70 kPa)',failMsg:'High — consider wider baffle spacing'},
+    {icon:'⚡',label:'Overall U vs Kern Agreement',detail:`Kern: ${kern.U.toFixed(1)} | Delaware: ${del.U.toFixed(1)} W/m²K`,pass:Math.abs(kern.U-del.U)/kern.U<0.3,passMsg:'Within 30% — consistent results',failMsg:'Large discrepancy — check geometry inputs'},
+    {icon:'📐',label:'Leakage Correction Jl',detail:`Jl = ${del.Jl.toFixed(4)}`,pass:del.Jl>=0.6,passMsg:'≥ 0.6 — acceptable leakage levels',failMsg:'< 0.6 — high leakage, reduce clearances'},
+    {icon:'🔁',label:'Bypass Correction Jb',detail:`Jb = ${del.Jb.toFixed(4)}`,pass:del.Jb>=0.7,passMsg:'≥ 0.7 — bypass well controlled',failMsg:'< 0.7 — add sealing strips'},
+    {icon:'📊',label:'Heat Transfer Area',detail:`A = ${del.A_total.toFixed(2)} m²`,pass:del.A_total>5,passMsg:'Adequate heat transfer area',failMsg:'Small area — verify heat duty'},
+  ];
+  const score=checks.filter(c=>c.pass).length;
+  const grade=score>=7?'A':score>=6?'B':score>=5?'C':score>=4?'D':'F';
+  const gradeColor=score>=7?'var(--green)':score>=5?'var(--gold)':'var(--red)';
+  const items=checks.map(c=>`<div class="rc-item"><div class="rc-icon">${c.icon}</div><div class="rc-text"><div class="rc-label">${c.label}</div><div class="rc-detail">${c.detail} — ${c.pass?c.passMsg:c.failMsg}</div></div><div class="rc-badge ${c.pass?'pass':score>=4?'warn':'fail'}">${c.pass?'PASS':'FAIL'}</div></div>`).join('');
+  return `<div class="slabel">Design Report Card</div>
+  <div class="report-card">
+    <div class="rc-header"><div>🏆</div><div><div class="rc-title">STHE Design Assessment</div><div class="rc-sub">Based on Kern + Delaware analysis</div></div></div>
+    <div class="rc-body">${items}</div>
+    <div class="rc-score"><div><div style="font-size:.65rem;letter-spacing:2px;color:var(--text3);text-transform:uppercase;margin-bottom:4px">Design Score</div><div class="rc-score-val" style="color:${gradeColor}">${score} / ${checks.length}</div><div style="font-size:.68rem;color:var(--text3)">${score>=7?'Excellent design':'Consider improvements'}</div></div><div class="rc-grade" style="background:${gradeColor}20;color:${gradeColor};border:2px solid ${gradeColor}40">${grade}</div></div>
+  </div>`;
+}
+
+/* ════════════════════════════════════════
+   STATUS
+════════════════════════════════════════ */
+function setStatus(m){
+  const time=new Date().toLocaleTimeString();
+  const map={kern:`<div class="sbadge c"><div class="d"></div>Kern Active</div><div class="sbadge c">Re=${Math.round(lastK?.Re_s||0)}</div><div class="sbadge c">${time}</div>`,delaware:`<div class="sbadge g"><div class="d"></div>Delaware Active</div><div class="sbadge ${lastD?.design_ok?'g':'r'}">${lastD?.design_ok?'✓ PASS':'✗ FAIL'}</div><div class="sbadge g">${time}</div>`,both:`<div class="sbadge c"><div class="d"></div>Kern</div><div class="sbadge g"><div class="d"></div>Delaware</div><div class="sbadge go">Both · ${time}</div>`};
+  document.getElementById('srow').innerHTML=map[m]||'';
+}
+
+/* ════════════════════════════════════════
+   PARAMS
+════════════════════════════════════════ */
+function getParams(){
+  // Helper: read field value and convert back to SI.
+  // CRITICAL: only trust sel.value if prevUnit[id] has been explicitly set by a
+  // convertUnit() call — meaning the displayed number was actually converted to
+  // that unit.  If prevUnit[id] is unset the field still holds its SI default
+  // value (m, kg/s, Pa·s, J/kgK, °C, m²K/W …) regardless of the dropdown.
+  function gSI(id){
+    const v=g(id);
+    const sel=document.getElementById('usel-'+id);
+    if(!sel) return v;
+    // Use prevUnit as the authoritative "what unit is the number in" source.
+    // Fall back to the first <option> (always the SI base unit) when unset.
+    const unit = (typeof prevUnit[id] !== 'undefined') ? prevUnit[id] : sel.options[0].value;
+    return toSIValue(id, v, unit);
+  }
+  const Cp_s=gSI('Cp_s'),mu_s=gSI('mu_s'),Pr_s=g('Pr_s');
+  const Cp_t=gSI('Cp_t'),mu_t=gSI('mu_t'),Pr_t=g('Pr_t');
+  const k_s=Cp_s*mu_s/Pr_s;
+  const k_t=Cp_t*mu_t/Pr_t;
+  return{Ds:gSI('Ds'),Do:gSI('Do'),Di:gSI('Di'),PT:gSI('PT'),B:gSI('B'),L:gSI('L'),
+    nt:gi('nt'),np:gi('np'),layout:gs('layout'),
+    Dotl:gSI('Dotl'),Bc:g('Bc'),nb:gi('nb'),Nss:gi('Nss'),
+    mo_s:gSI('mo_s'),rho_s:gSI('rho_s'),mu_s,Cp_s,k_s,Pr_s,
+    mo_t:gSI('mo_t'),rho_t:gSI('rho_t'),mu_t,Cp_t,k_t,Pr_t,
+    Rfo:gSI('Rfo'),Rfi:gSI('Rfi'),Thi:gSI('Thi'),Tho:gSI('Tho'),Tci:gSI('Tci'),Nsp:gi('Nsp')};
+}
+
+/* ════════════════════════════════════════
+   SENSITIVITY ANALYSIS
+════════════════════════════════════════ */
+
+/* ════════════════════════════════════════
+   FLUID DATABASE
+════════════════════════════════════════ */
+const FLUIDS = {
+  'Water': [
+    {name:'Water (0°C)',        rho:999.8,mu:0.001792,Cp:4218, Pr:13.6},
+    {name:'Water (10°C)',       rho:999.7,mu:0.001307,Cp:4192, Pr:9.5},
+    {name:'Water (20°C)',       rho:998.2,mu:0.001002,Cp:4182, Pr:7.01},
+    {name:'Water (30°C)',       rho:995.7,mu:0.000798,Cp:4178, Pr:5.42},
+    {name:'Water (40°C)',       rho:992.2,mu:0.000653,Cp:4178, Pr:4.32},
+    {name:'Water (50°C)',       rho:988.1,mu:0.000547,Cp:4181, Pr:3.55},
+    {name:'Water (60°C)',       rho:983.2,mu:0.000467,Cp:4185, Pr:2.99},
+    {name:'Water (70°C)',       rho:977.8,mu:0.000404,Cp:4190, Pr:2.55},
+    {name:'Water (80°C)',       rho:971.8,mu:0.000355,Cp:4196, Pr:2.22},
+    {name:'Water (90°C)',       rho:965.3,mu:0.000315,Cp:4205, Pr:1.96},
+    {name:'Water (100°C)',      rho:958.4,mu:0.000282,Cp:4216, Pr:1.76},
+    {name:'Water (120°C)',      rho:943.1,mu:0.000232,Cp:4250, Pr:1.47},
+    {name:'Water (150°C)',      rho:917.0,mu:0.000183,Cp:4311, Pr:1.16},
+    {name:'Water (200°C)',      rho:863.0,mu:0.000134,Cp:4497, Pr:0.89},
+  ],
+  'Kerosene & Crude Oil': [
+    {name:'Kerosene (20°C)',    rho:820,  mu:0.00192, Cp:2090, Pr:28.0},
+    {name:'Kerosene (40°C)',    rho:808,  mu:0.00140, Cp:2120, Pr:21.0},
+    {name:'Kerosene (60°C)',    rho:796,  mu:0.00107, Cp:2150, Pr:16.5},
+    {name:'Kerosene (80°C)',    rho:784,  mu:0.00083, Cp:2180, Pr:13.0},
+    {name:'Kerosene (100°C)',   rho:780,  mu:0.00100, Cp:2100, Pr:16.15},
+    {name:'Kerosene (120°C)',   rho:768,  mu:0.00062, Cp:2220, Pr:9.8},
+    {name:'Kerosene (150°C)',   rho:750,  mu:0.00048, Cp:2260, Pr:7.6},
+    {name:'Crude Oil — Light (20°C)', rho:840, mu:0.0020,  Cp:1970, Pr:30.0},
+    {name:'Crude Oil — Light (60°C)', rho:820, mu:0.0010,  Cp:2020, Pr:15.0},
+    {name:'Crude Oil — Light (100°C)',rho:800, mu:0.00055, Cp:2080, Pr:8.5},
+    {name:'Crude Oil — Med (20°C)',   rho:870, mu:0.0050,  Cp:1950, Pr:72.0},
+    {name:'Crude Oil — Med (60°C)',   rho:850, mu:0.0025,  Cp:2000, Pr:41.67},
+    {name:'Crude Oil — Med (100°C)',  rho:830, mu:0.0012,  Cp:2050, Pr:20.0},
+    {name:'Crude Oil — Heavy (20°C)', rho:920, mu:0.020,   Cp:1900, Pr:350},
+    {name:'Crude Oil — Heavy (60°C)', rho:900, mu:0.008,   Cp:1950, Pr:135},
+    {name:'Crude Oil — Heavy (100°C)',rho:880, mu:0.003,   Cp:2000, Pr:55},
+  ],
+  'Oils & Organics': [
+    {name:'Engine Oil (20°C)',  rho:889,  mu:0.900,   Cp:1880, Pr:10400},
+    {name:'Engine Oil (40°C)',  rho:876,  mu:0.2104,  Cp:1964, Pr:2870},
+    {name:'Engine Oil (60°C)',  rho:864,  mu:0.0725,  Cp:2047, Pr:1050},
+    {name:'Engine Oil (80°C)',  rho:852,  mu:0.0317,  Cp:2131, Pr:490},
+    {name:'Engine Oil (100°C)', rho:840,  mu:0.0169,  Cp:2219, Pr:276},
+    {name:'Engine Oil (120°C)', rho:828,  mu:0.0100,  Cp:2307, Pr:175},
+    {name:'Lube Oil (40°C)',    rho:884,  mu:0.0400,  Cp:1960, Pr:490},
+    {name:'Lube Oil (60°C)',    rho:872,  mu:0.0150,  Cp:2020, Pr:190},
+    {name:'Lube Oil (100°C)',   rho:848,  mu:0.0041,  Cp:2090, Pr:100},
+    {name:'Ethanol (20°C)',     rho:789,  mu:0.00119, Cp:2440, Pr:16.0},
+    {name:'Ethanol (40°C)',     rho:772,  mu:0.00083, Cp:2570, Pr:10.8},
+    {name:'Ethanol (60°C)',     rho:754,  mu:0.00059, Cp:2710, Pr:7.4},
+    {name:'Methanol (20°C)',    rho:791,  mu:0.00059, Cp:2530, Pr:6.8},
+    {name:'Methanol (40°C)',    rho:775,  mu:0.00045, Cp:2577, Pr:5.1},
+    {name:'Methanol (60°C)',    rho:758,  mu:0.00035, Cp:2635, Pr:3.9},
+    {name:'Ethylene Glycol (20°C)',rho:1113,mu:0.0162,Cp:2415,Pr:200},
+    {name:'Ethylene Glycol (40°C)',rho:1101,mu:0.00966,Cp:2458,Pr:120},
+    {name:'Ethylene Glycol (60°C)',rho:1087,mu:0.00511,Cp:2490,Pr:65},
+    {name:'Glycerol (25°C)',    rho:1261, mu:0.934,   Cp:2427, Pr:12100},
+    {name:'Toluene (20°C)',     rho:867,  mu:0.00059, Cp:1691, Pr:6.6},
+    {name:'Benzene (20°C)',     rho:879,  mu:0.000652,Cp:1740, Pr:7.4},
+  ],
+  'Gases': [
+    {name:'Air (0°C)',          rho:1.293,mu:0.0000171,Cp:1006,Pr:0.718},
+    {name:'Air (25°C)',         rho:1.184,mu:0.0000185,Cp:1005,Pr:0.710},
+    {name:'Air (50°C)',         rho:1.093,mu:0.0000196,Cp:1005,Pr:0.705},
+    {name:'Air (100°C)',        rho:0.946,mu:0.0000218,Cp:1009,Pr:0.700},
+    {name:'Air (150°C)',        rho:0.834,mu:0.0000238,Cp:1014,Pr:0.698},
+    {name:'Air (200°C)',        rho:0.746,mu:0.0000260,Cp:1025,Pr:0.693},
+    {name:'Air (300°C)',        rho:0.616,mu:0.0000298,Cp:1044,Pr:0.687},
+    {name:'Steam (100°C, 1atm)',rho:0.598,mu:0.0000121,Cp:2080,Pr:1.01},
+    {name:'Steam (150°C)',      rho:0.518,mu:0.0000141,Cp:1970,Pr:0.99},
+    {name:'Steam (200°C)',      rho:0.462,mu:0.0000160,Cp:1975,Pr:0.96},
+    {name:'Steam (250°C)',      rho:0.413,mu:0.0000178,Cp:1984,Pr:0.94},
+    {name:'Steam (300°C)',      rho:0.372,mu:0.0000196,Cp:1997,Pr:0.92},
+    {name:'CO₂ (25°C)',         rho:1.839,mu:0.0000149,Cp:846, Pr:0.766},
+    {name:'CO₂ (100°C)',        rho:1.468,mu:0.0000183,Cp:912, Pr:0.750},
+    {name:'Nitrogen (25°C)',    rho:1.145,mu:0.0000178,Cp:1040,Pr:0.713},
+    {name:'Nitrogen (100°C)',   rho:0.909,mu:0.0000210,Cp:1041,Pr:0.709},
+    {name:'Natural Gas (25°C)', rho:0.68, mu:0.000011, Cp:2200,Pr:0.78},
+    {name:'Hydrogen (25°C)',    rho:0.082,mu:0.0000089,Cp:14310,Pr:0.701},
+    {name:'Oxygen (25°C)',      rho:1.308,mu:0.0000207,Cp:919, Pr:0.709},
+  ],
+  'Refrigerants': [
+    {name:'R-134a (liq, -20°C)',rho:1358, mu:0.000290,Cp:1343,Pr:4.5},
+    {name:'R-134a (liq, 0°C)',  rho:1295, mu:0.000253,Cp:1396,Pr:4.2},
+    {name:'R-134a (liq, 25°C)', rho:1206, mu:0.000207,Cp:1461,Pr:4.04},
+    {name:'R-134a (liq, 40°C)', rho:1147, mu:0.000175,Cp:1526,Pr:3.7},
+    {name:'R-22 (liq, -20°C)',  rho:1281, mu:0.000241,Cp:1160,Pr:3.2},
+    {name:'R-22 (liq, 0°C)',    rho:1213, mu:0.000210,Cp:1210,Pr:3.1},
+    {name:'R-22 (liq, 25°C)',   rho:1197, mu:0.000185,Cp:1260,Pr:3.0},
+    {name:'Ammonia (liq, -20°C)',rho:665, mu:0.000220,Cp:4520,Pr:2.8},
+    {name:'Ammonia (liq, 0°C)', rho:638,  mu:0.000180,Cp:4617,Pr:2.5},
+    {name:'Ammonia (liq, 25°C)',rho:603,  mu:0.000136,Cp:4744,Pr:2.2},
+    {name:'Ammonia (liq, 50°C)',rho:562,  mu:0.000100,Cp:4926,Pr:1.9},
+    {name:'R-410A (liq, 0°C)',  rho:1170, mu:0.000160,Cp:1562,Pr:3.0},
+    {name:'R-410A (liq, 25°C)', rho:1070, mu:0.000125,Cp:1760,Pr:2.7},
+  ],
+  'Process & Industrial': [
+    {name:'Naphtha (20°C)',     rho:720,  mu:0.00058, Cp:2200,Pr:9.3},
+    {name:'Naphtha (60°C)',     rho:700,  mu:0.00038, Cp:2280,Pr:6.0},
+    {name:'Gasoline (20°C)',    rho:750,  mu:0.00046, Cp:2090,Pr:6.8},
+    {name:'Light Diesel (20°C)',rho:820,  mu:0.0024,  Cp:1880,Pr:34.5},
+    {name:'Light Diesel (60°C)',rho:800,  mu:0.0012,  Cp:1940,Pr:17.0},
+    {name:'Heavy Fuel Oil',     rho:960,  mu:0.180,   Cp:1880,Pr:3500},
+    {name:'MEA Solution 30%',   rho:1025, mu:0.00185, Cp:3600,Pr:14.0},
+    {name:'MEA Solution 50%',   rho:1052, mu:0.00340, Cp:3200,Pr:24.0},
+    {name:'Sulfuric Acid 98%',  rho:1836, mu:0.02420, Cp:1380,Pr:430},
+    {name:'Sulfuric Acid 50%',  rho:1395, mu:0.00780, Cp:2470,Pr:75.0},
+    {name:'Seawater (15°C)',    rho:1026, mu:0.00122, Cp:3993,Pr:8.2},
+    {name:'Seawater (25°C)',    rho:1025, mu:0.00108, Cp:3993,Pr:7.2},
+    {name:'Seawater (35°C)',    rho:1022, mu:0.00082, Cp:3993,Pr:5.5},
+    {name:'Dowtherm A (100°C)', rho:1028, mu:0.00156, Cp:1578,Pr:15.0},
+    {name:'Dowtherm A (200°C)', rho:954,  mu:0.00074, Cp:1675,Pr:7.5},
+    {name:'Dowtherm A (300°C)', rho:872,  mu:0.00042, Cp:1800,Pr:4.5},
+    {name:'Therminol 66 (100°C)',rho:966, mu:0.00320, Cp:1630,Pr:30.0},
+    {name:'Therminol 66 (200°C)',rho:897, mu:0.00110, Cp:1760,Pr:11.0},
+  ],
+};
+
+let _fluidTarget = 'shell';
+let _fluidDB = {}; // store fluids by key for safe onclick
+
+function openFluidPicker(side){
+  _fluidTarget = side;
+  const modal=document.getElementById('fluidModal');
+  if(!modal){console.error('fluidModal not found');return;}
+  modal.classList.add('open');
+  const search=document.getElementById('fluidSearch');
+  if(search){search.value='';search.focus();}
+  renderFluidList('');
+}
+function closeFluidPicker(){
+  const modal=document.getElementById('fluidModal');
+  if(modal)modal.classList.remove('open');
+}
+function renderFluidList(q){
+  const container=document.getElementById('fluidList');
+  if(!container)return;
+  _fluidDB={};
+  let html='';
+  let idx=0;
+  Object.keys(FLUIDS).forEach(cat=>{
+    const matches=FLUIDS[cat].filter(f=>f.name.toLowerCase().includes(q.toLowerCase()));
+    if(!matches.length)return;
+    html+='<div class="fluid-cat">'+cat+'</div><div class="fluid-grid">';
+    matches.forEach(f=>{
+      const key='f'+idx++;
+      _fluidDB[key]=f;
+      html+='<div class="fluid-item" onclick="selectFluid(\''+key+'\')">'
+        +'<div class="fluid-item-name">'+f.name+'</div>'
+        +'<div class="fluid-item-props">\u03c1='+f.rho+' kg/m\u00b3 &nbsp; \u03bc='+f.mu+' Pa\u00b7s<br>Cp='+f.Cp+' J/kg\u00b7K &nbsp; Pr='+f.Pr+'</div>'
+        +'</div>';
+    });
+    html+='</div>';
+  });
+  if(!html)html='<div style="color:var(--text3);font-family:\'Fira Code\',monospace;font-size:.75rem;padding:20px">No fluids found.</div>';
+  container.innerHTML=html;
+}
+function selectFluid(key){
+  const f=_fluidDB[key];
+  if(!f)return;
+  const side=_fluidTarget;
+  const suf=side==='shell'?'_s':'_t';
+  const ids={rho:'rho'+suf, mu:'mu'+suf, Cp:'Cp'+suf, Pr:'Pr'+suf};
+  Object.keys(ids).forEach(k=>{
+    const el=document.getElementById(ids[k]);
+    if(el)el.value=f[k];
+  });
+  // Reset unit selectors to base SI units
+  ['rho','mu','Cp'].forEach(k=>{
+    const sel=document.getElementById('usel-'+ids[k]);
+    if(sel){sel.selectedIndex=0;if(window.prevUnit)prevUnit[ids[k]]=sel.value;}
+  });
+  // Show fluid name badge inside card
+  const badgeId='fluid-name-'+side;
+  const badge=document.getElementById(badgeId);
+  const badgeText=document.getElementById(badgeId+'-text');
+  if(badge&&badgeText){
+    badge.style.display='flex';
+    badgeText.textContent=f.name;
+  }
+  closeFluidPicker();
+  // Flash confirmation
+  const btn=document.querySelector(_fluidTarget==='shell'?'[onclick*="shell"]':'[onclick*="tube"]');
+  if(btn){btn.textContent='✅ '+f.name;setTimeout(()=>{btn.textContent='🧪 Select Fluid';},2000);}
+}
+
+function toggleTheme(){
+  document.body.classList.toggle('light');
+  const btn=document.getElementById('themeToggle');
+  if(btn) btn.textContent=document.body.classList.contains('light')?'☀️':'🌙';
+}
+
+function sensUpdate(el,sid){
+  sid=sid||el.dataset.sid;
+  var vEl=document.getElementById('v'+sid);
+  if(vEl)vEl.textContent=parseFloat(el.value).toFixed(4);
+  drawSensCharts();
+}
+function openSensitivity(){
+  if(!lastK&&!lastD){
+    runBoth();
+    setTimeout(()=>{
+      document.getElementById('rw').classList.add('show');
+      showTab('sensitivity');
+      setTimeout(()=>drawSensCharts(),200);
+      document.getElementById('rw').scrollIntoView({behavior:'smooth'});
+    },1000);
+    return;
+  }
+  const p=(lastK||lastD).p;
+  document.getElementById('tab-sensitivity').innerHTML=renderSensitivity(p);
+  document.getElementById('rw').classList.add('show');
+  showTab('sensitivity');
+  setTimeout(()=>drawSensCharts(),80);
+  document.getElementById('rw').scrollIntoView({behavior:'smooth'});
+}
+function renderSensitivity(p){
+  // 6 sliders in 2-column layout matching the reference image
+  const sliders=[
+    {id:'sB',  label:'Baffle Spacing B (m)',  min:(p.B*.25).toFixed(4),  max:(p.B*2.5).toFixed(4),  val:p.B,    step:0.001},
+    {id:'sL',  label:'Tube Length L (m)',      min:(p.L*.4).toFixed(3),   max:(p.L*2.5).toFixed(3),  val:p.L,    step:0.1},
+    {id:'sPT', label:'Tube Pitch PT (m)',      min:(p.PT*.9).toFixed(5),  max:(p.PT*1.5).toFixed(5), val:p.PT,   step:0.0005},
+    {id:'sMs', label:'Shell Flow ṁs (kg/s)',   min:(p.mo_s*.2).toFixed(3),max:(p.mo_s*4).toFixed(3), val:p.mo_s, step:0.1},
+    {id:'sDs', label:'Shell Diameter Ds (m)',  min:(p.Ds*.7).toFixed(4),  max:(p.Ds*1.5).toFixed(4), val:p.Ds,   step:0.001},
+    {id:'sRfo',label:'Fouling Rfo (m²K/W)',   min:0,                     max:(Math.max(p.Rfo,0.0001)*10).toFixed(5), val:p.Rfo, step:0.00001},
+  ];
+
+  // Build 2-column slider grid
+  const leftSliders  = sliders.filter((_,i)=>i%2===0);
+  const rightSliders = sliders.filter((_,i)=>i%2!==0);
+
+  function makeRow(s){
+    return '<div class="sens-slider-row">'+
+      '<div class="sens-slider-label">'+s.label+'</div>'+
+      '<input class="sens-slider" type="range" id="'+s.id+'" min="'+s.min+'" max="'+s.max+'" step="'+s.step+'" value="'+parseFloat(s.val).toFixed(5)+'" '+
+      'oninput="sensUpdate(this,this.dataset.sid)" data-sid="'+s.id+'" />'+
+      '<div class="sens-val" id="v'+s.id+'">'+parseFloat(s.val).toFixed(4)+'</div>'+
+      '</div>';
+  }
+
+  const leftHTML  = leftSliders.map(makeRow).join('');
+  const rightHTML = rightSliders.map(makeRow).join('');
+
+  return '<div class="slabel">Sensitivity Analysis</div>'+
+    '<div class="sens-wrap">'+
+      '<div style="font-family:monospace;font-size:.7rem;color:var(--text2);margin-bottom:16px">'+
+        'Drag sliders to see how key parameters drive U, ΔP. &nbsp;·&nbsp; '+
+        '<span style="color:var(--cyan)">—● Kern</span> &nbsp; '+
+        '<span style="color:var(--green)">—● Delaware</span>'+
+      '</div>'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 24px;min-width:0;overflow:hidden">'+
+        '<div style="min-width:0">'+leftHTML+'</div>'+
+        '<div style="min-width:0">'+rightHTML+'</div>'+
+      '</div>'+
+    '</div>'+
+    // 4 charts in 2x2 grid
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">'+
+      '<div class="cwrap"><div class="ctitle">Overall U vs Baffle Spacing</div><canvas id="scU"  height="200"></canvas></div>'+
+      '<div class="cwrap"><div class="ctitle">Shell ΔP vs Baffle Spacing</div><canvas id="scDP" height="200"></canvas></div>'+
+      '<div class="cwrap"><div class="ctitle">Overall U vs Tube Length L</div><canvas id="scUL" height="200"></canvas></div>'+
+      '<div class="cwrap"><div class="ctitle">Overall U vs Shell Mass Flow</div><canvas id="scUM" height="200"></canvas></div>'+
+    '</div>';
+}
+
+function drawSensCharts(){
+  try{
+  if(!lastK&&!lastD){return;}  // no calculation run yet
+  const p=(lastK||lastD).p;
+  const sB  =parseFloat(document.getElementById('sB')?.value  ||p.B);
+  const sPT =parseFloat(document.getElementById('sPT')?.value ||p.PT);
+  const sDs =parseFloat(document.getElementById('sDs')?.value ||p.Ds);
+  const sL  =parseFloat(document.getElementById('sL')?.value  ||p.L);
+  const sMs =parseFloat(document.getElementById('sMs')?.value ||p.mo_s);
+  const sRfo=parseFloat(document.getElementById('sRfo')?.value||p.Rfo);
+  const base={...p,PT:sPT,Ds:sDs,L:sL,mo_s:sMs,Rfo:sRfo};
+
+  // Chart 1&2: sweep B
+  const B0=p.B*.25,B1=p.B*2.5;
+  const Bpts=[],UkB=[],UdB=[],dPkB=[],dPdB=[];
+  for(let i=0;i<=30;i++){
+    const Bi=B0+i*(B1-B0)/30;
+    const pp={...base,B:Bi};
+    try{const r=kernCalc(pp);    UkB.push(r.U);    dPkB.push(r.dP_shell/1000);}catch{UkB.push(null);dPkB.push(null);}
+    try{const r=delawareCalc(pp);UdB.push(r.U);    dPdB.push(r.dP_shell/1000);}catch{UdB.push(null);dPdB.push(null);}
+    Bpts.push((Bi*1000).toFixed(0));
+  }
+  _drawSens('scU', Bpts,'B (m)',UkB,UdB,'U (W/m²K)',(sB*1000).toFixed(0));
+  _drawSens('scDP',Bpts,'B (m)',dPkB,dPdB,'ΔP (kPa)',(sB*1000).toFixed(0));
+
+  // Chart 3: sweep L
+  const L0=p.L*.4,L1=p.L*2.5,Lpts=[],UkL=[],UdL=[];
+  for(let i=0;i<=30;i++){
+    const Li=L0+i*(L1-L0)/30;
+    const pp={...base,B:sB,L:Li};
+    try{UkL.push(kernCalc(pp).U);}catch{UkL.push(null);}
+    try{UdL.push(delawareCalc(pp).U);}catch{UdL.push(null);}
+    Lpts.push(Li.toFixed(1));
+  }
+  _drawSens('scUL',Lpts,'L (m)',UkL,UdL,'U (W/m²K)',sL.toFixed(1));
+
+  // Chart 4: sweep ṁs
+  const M0=p.mo_s*.2,M1=p.mo_s*4,Mpts=[],UkM=[],UdM=[];
+  for(let i=0;i<=30;i++){
+    const Mi=M0+i*(M1-M0)/30;
+    const pp={...base,B:sB,L:sL,mo_s:Mi};
+    try{UkM.push(kernCalc(pp).U);}catch{UkM.push(null);}
+    try{UdM.push(delawareCalc(pp).U);}catch{UdM.push(null);}
+    Mpts.push(Mi.toFixed(1));
+  }
+  _drawSens('scUM',Mpts,'ṁs (kg/s)',UkM,UdM,'U (W/m²K)',sMs.toFixed(1));
+  }catch(e){console.warn('Sensitivity chart error:',e);}
+}
+
+function _drawSens(id,xpts,xlabel,vK,vD,ylabel,curVal){
+  const c=document.getElementById(id); if(!c)return;
+  c.width=c.offsetWidth||400; c.height=200;
+  const W=c.width,H=200,pdL=52,pdR=12,pdT=22,pdB=26;
+  const ctx=c.getContext('2d');
+  ctx.clearRect(0,0,W,H);
+  const all=[...vK,...vD].filter(v=>v!=null&&isFinite(v)&&v>0);
+  if(!all.length)return;
+  const Vmin=Math.min(...all)*.88,Vmax=Math.max(...all)*1.08;
+  const n=xpts.length;
+  const xP=i=>pdL+i*(W-pdL-pdR)/(n-1);
+  const yP=v=>(H-pdB)-(v-Vmin)/(Vmax-Vmin)*(H-pdT-pdB);
+  const isLight=document.body.classList.contains('light');
+  const gc=isLight?'rgba(0,0,0,.06)':'rgba(37,58,87,.4)';
+  const lc=isLight?'#636c76':'#3d5470';
+
+  // Grid lines + Y labels
+  for(let i=0;i<=4;i++){
+    const y=pdT+(H-pdT-pdB)*i/4;
+    ctx.strokeStyle=gc;ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(pdL,y);ctx.lineTo(W-pdR,y);ctx.stroke();
+    ctx.fillStyle=lc;ctx.font='8px Fira Code';ctx.textAlign='right';
+    ctx.fillText((Vmax-(Vmax-Vmin)*i/4).toFixed(0),pdL-3,y+3);
+  }
+
+  // X axis labels (every ~6th)
+  const step=Math.max(1,Math.floor(n/6));
+  xpts.forEach((x,i)=>{
+    if(i%step===0||i===n-1){
+      ctx.fillStyle=lc;ctx.font='8px Fira Code';ctx.textAlign='center';
+      ctx.fillText(x,xP(i),H-4);
+    }
+  });
+
+  // Draw Kern line (cyan) + Delaware line (green) with dots
+  [[vK,'#00e5ff'],[vD,'#06d6a0']].forEach(([vals,col])=>{
+    // Line
+    ctx.beginPath();ctx.strokeStyle=col;ctx.lineWidth=2;
+    let first=true;
+    vals.forEach((v,i)=>{
+      if(v==null||!isFinite(v)||v<=0)return;
+      const x=xP(i),y=yP(v);
+      first?(ctx.moveTo(x,y),first=false):ctx.lineTo(x,y);
+    });
+    ctx.stroke();
+    // Dots
+    vals.forEach((v,i)=>{
+      if(v==null||!isFinite(v)||v<=0)return;
+      ctx.beginPath();ctx.arc(xP(i),yP(v),2.5,0,2*Math.PI);
+      ctx.fillStyle=col;ctx.fill();
+    });
+  });
+
+  // Current value marker (gold vertical line)
+  const ci=xpts.findIndex(x=>x===String(curVal)||Math.abs(parseFloat(x)-parseFloat(curVal))<=(parseFloat(xpts[1]||0)-parseFloat(xpts[0]||0))*.8);
+  if(ci>=0){
+    ctx.strokeStyle='rgba(255,214,10,.9)';ctx.lineWidth=1.5;ctx.setLineDash([3,3]);
+    ctx.beginPath();ctx.moveTo(xP(ci),pdT);ctx.lineTo(xP(ci),H-pdB);ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // Legend (top right)
+  const legX=W-pdR-2;
+  ctx.fillStyle='#00e5ff';ctx.font='bold 8px Fira Code';ctx.textAlign='right';ctx.fillText('—● Kern',legX,pdT+10);
+  ctx.fillStyle='#06d6a0';ctx.textAlign='right';ctx.fillText('—● Delaware',legX,pdT+22);
+  // X axis label
+  ctx.fillStyle=lc;ctx.textAlign='center';ctx.fillText(xlabel,W/2,H-1);
+}
+
+
+/* ════════════════════════════════════════
+   MAIN
+════════════════════════════════════════ */
+function runCalc(){
+  showLdr(true);
+  setTimeout(()=>{
+    try{
+      const p=getParams();
+      const res=activeMethod==='kern'?kernCalc(p):delawareCalc(p);
+      prevResults=activeMethod==='kern'?(lastK||null):(lastD||null);
+      if(activeMethod==='kern')lastK=res; else lastD=res;
+      setStatus(activeMethod);
+      document.getElementById('tab-overview').innerHTML=renderOverview(res,activeMethod);
+      document.getElementById('tab-diagram').innerHTML=renderDiagram(p);
+      document.getElementById('tab-steps').innerHTML=renderSteps(res,activeMethod);
+      document.getElementById('tab-thermal').innerHTML=renderThermal(res);
+      document.getElementById('tab-iterations').innerHTML=renderIterations(res);
+      if(activeMethod==='delaware'){
+        document.getElementById('tab-jfactors').innerHTML=renderJFactors(res);
+        const rk=kernCalc(p); lastK=rk;
+        document.getElementById('tab-charts').innerHTML=renderCharts(rk,res);
+        document.getElementById('tab-report').innerHTML=renderReport(rk,res);
+        document.getElementById('tab-split').innerHTML=renderSplitView(rk,res);
+        document.getElementById('tab-sensitivity').innerHTML=renderSensitivity(p);
+        setTimeout(()=>drawSensCharts(),100);
+        setTimeout(()=>{drawCharts(rk,res);drawIterChart(res);},50);setTimeout(()=>safeTempChart(res),100);
+      } else {
+        lastD=delawareCalc(p);
+        document.getElementById('tab-charts').innerHTML=renderCharts(res,lastD);
+        document.getElementById('tab-report').innerHTML=renderReport(res,lastD);
+        document.getElementById('tab-split').innerHTML=renderSplitView(res,lastD);
+        document.getElementById('tab-sensitivity').innerHTML=renderSensitivity(p);
+        setTimeout(()=>drawSensCharts(),100);
+        setTimeout(()=>{drawCharts(res,lastD);drawIterChart(res);},50);setTimeout(()=>safeTempChart(res),100);
+      }
+      document.getElementById('rw').classList.add('show');
+      showTab('overview');
+      document.getElementById('rw').scrollIntoView({behavior:'smooth'});
+    }catch(e){alert('Error: '+e.message);console.error(e);}
+    showLdr(false);
+  },400);
+}
+
+function runBoth(){
+  showLdr(true);
+  setTimeout(()=>{
+    try{
+      const p=getParams();
+      lastK=kernCalc(p); lastD=delawareCalc(p);
+      setStatus('both');
+      document.getElementById('tab-overview').innerHTML=renderOverview(lastK,'kern')+'<div class="divider"></div>'+renderOverview(lastD,'delaware');
+      document.getElementById('tab-diagram').innerHTML=renderDiagram(p);
+      document.getElementById('tab-steps').innerHTML=renderSteps(lastK,'kern')+'<div class="divider"></div>'+renderSteps(lastD,'delaware');
+      document.getElementById('tab-jfactors').innerHTML=renderJFactors(lastD);
+      document.getElementById('tab-compare').innerHTML=renderCompare(lastK,lastD);
+      document.getElementById('tab-charts').innerHTML=renderCharts(lastK,lastD);
+      document.getElementById('tab-report').innerHTML=renderReport(lastK,lastD);
+      document.getElementById('tab-thermal').innerHTML=renderThermal(lastD);
+      document.getElementById('tab-iterations').innerHTML=renderIterations(lastD);
+      document.getElementById('tab-split').innerHTML=renderSplitView(lastK,lastD);
+      document.getElementById('tab-sensitivity').innerHTML=renderSensitivity(p);
+      setTimeout(()=>drawSensCharts(),100);
+      document.getElementById('rw').classList.add('show');
+      showTab('overview');
+      setTimeout(()=>{drawCharts(lastK,lastD);drawIterChart(lastD);},50);setTimeout(()=>safeTempChart(lastD),100);
+      document.getElementById('rw').scrollIntoView({behavior:'smooth'});
+    }catch(e){alert('Error: '+e.message);console.error(e);}
+    showLdr(false);
+  },400);
+}
+
+// Redraw charts on tab switch
+document.querySelectorAll('.tbtn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    if(b.textContent==='Charts'&&lastK&&lastD) setTimeout(()=>drawCharts(lastK,lastD),50);
+    if(b.textContent==='Sensitivity') setTimeout(()=>drawSensCharts(),50);
+  });
+});
+
+/* ════════════════════════════════════════
+   FEATURE 1: THERMAL / TEMPERATURE PROFILE
+════════════════════════════════════════ */
+function calcThermal(res){
+  const Thi=g('Thi'), Tho=g('Tho'), Tci=g('Tci'), Nsp=gi('Nsp')||1;
+  const p=res.p;
+  const Q=p.mo_s*p.Cp_s*(Thi-Tho);
+  const Tco=Tci+Q/(p.mo_t*p.Cp_t);
+  // LMTD counter-current: ΔTA = Thi-Tco, ΔTB = Tho-Tci
+  const dTA=Thi-Tco, dTB=Tho-Tci;
+  const LMTD=Math.abs(dTA-dTB)<0.01?dTA:(dTA-dTB)/Math.log(Math.abs(dTA/dTB));
+  // Book: R = (Ta-Tb)/(tb-ta) = (Thi-Tho)/(Tco-Tci)
+  //       P = (tb-ta)/(Ta-ta) = (Tco-Tci)/(Thi-Tci)
+  const R=(Thi-Tho)/Math.max(Tco-Tci,0.001);
+  const Pf=(Tco-Tci)/Math.max(Thi-Tci,0.001);
+  const N=Nsp; // number of shell passes
+  let F=1.0;
+  try{
+    if(Math.abs(R-1)>0.01){
+      // Book: α=(1-R·P)/(1-P))^(1/N), S=(α-1)/(α-R)
+      const alpha=Math.pow((1-R*Pf)/Math.max(1-Pf,1e-10),1/N);
+      const S=(alpha-1)/Math.max(alpha-R,1e-10);
+      const sqR=Math.sqrt(R*R+1);
+      const num=sqR*Math.log(Math.max((1-S)/Math.max(1-R*S,1e-10),1e-10));
+      const den=(R-1)*Math.log(Math.max((2-S*(R+1-sqR))/Math.max(2-S*(R+1+sqR),1e-10),1e-10));
+      F=Math.abs(den)>0.001?num/den:1.0;
+    } else {
+      // Book R=1: S = P/(N-(N-1)P)
+      const S2=Pf/Math.max(N-(N-1)*Pf,1e-10);
+      const sq2=Math.sqrt(2);
+      const num2=S2*sq2;
+      const den2=(1-S2)*Math.log(Math.max((2-S2*(2-sq2))/Math.max(2-S2*(2+sq2),1e-10),1e-10));
+      F=Math.abs(den2)>0.001?num2/den2:1.0;
+    }
+  }catch(e){F=1.0;}
+  F=Math.min(Math.max(F,0.5),1.0);
+  const A_req=Q/(res.U*F*LMTD);
+  const profile=[];
+  for(let i=0;i<=10;i++){
+    const frac=i/10;
+    profile.push({x:frac*p.L,Th:Thi-frac*(Thi-Tho),Tc:Tci+frac*(Tco-Tci)});
+  }
+  return {Q,Thi,Tho,Tci,Tco,LMTD,F,A_req,A_actual:res.A_total,profile,R,S:Pf};
+}
+
+function renderThermal(res){
+  const t=calcThermal(res);
+  const ok=t.A_actual>=t.A_req;
+  const excess=((t.A_actual-t.A_req)/t.A_req*100).toFixed(1);
+  return `
+  <div class="slabel" style="color:var(--orange)">Thermal Design — Temperature Profile</div>
+  <div class="kg" style="margin-bottom:14px">
+    <div class="kc" style="border-color:rgba(255,107,53,.3)"><div class="ktag">Heat Duty Q</div><div class="kval" style="color:var(--orange)">${(t.Q/1000).toFixed(2)}</div><div class="kunit">kW</div></div>
+    <div class="kc" style="border-color:rgba(255,107,53,.3)"><div class="ktag">LMTD</div><div class="kval" style="color:var(--orange)">${t.LMTD.toFixed(2)}</div><div class="kunit">°C</div></div>
+    <div class="kc go"><div class="ktag">F Correction Factor</div><div class="kval vgo">${t.F.toFixed(4)}</div><div class="kunit">${t.F>=0.8?'✓ Good (≥0.8)':'⚠ Low — check passes'}</div></div>
+  </div>
+  <div class="kg k4" style="margin-bottom:14px">
+    <div class="kc" style="border-color:rgba(255,107,53,.3)"><div class="ktag">Hot In (Shell)</div><div class="kval" style="color:var(--red)">${t.Thi.toFixed(1)}°C</div></div>
+    <div class="kc" style="border-color:rgba(255,107,53,.3)"><div class="ktag">Hot Out (Shell)</div><div class="kval" style="color:var(--orange)">${t.Tho.toFixed(1)}°C</div></div>
+    <div class="kc k"><div class="ktag">Cold In (Tube)</div><div class="kval vc">${t.Tci.toFixed(1)}°C</div></div>
+    <div class="kc k"><div class="ktag">Cold Out (Tube) ← calc</div><div class="kval vc">${t.Tco.toFixed(1)}°C</div></div>
+  </div>
+  <div class="kwide" style="margin-bottom:14px">
+    <div><div class="ktag">Area Check — Required vs Actual</div>
+      <div style="display:flex;gap:24px;margin-top:8px;flex-wrap:wrap">
+        <div><div class="kval" style="color:var(--gold)">${t.A_req.toFixed(2)} m²</div><div class="kunit">Required (Q/U·F·LMTD)</div></div>
+        <div><div class="kval vg">${t.A_actual.toFixed(2)} m²</div><div class="kunit">Actual (π·Do·L·nt)</div></div>
+        <div><div class="kval ${ok?'vg':'vr'}">${ok?'+':''}${excess}%</div><div class="kunit">${ok?'Excess area (safe)':'Insufficient area!'}</div></div>
+      </div>
+    </div>
+    <div class="sbadge ${ok?'g':'r'}" style="font-size:.8rem;padding:10px 18px">${ok?'ADEQUATE':'INSUFFICIENT'}</div>
+  </div>
+  <div class="chart-wrap" id="tempChartWrap">
+    <div class="chart-title">Temperature Profile Along Exchanger Length</div>
+    <canvas id="cTemp" height="200" style="width:100%"></canvas>
+  </div>
+  <div class="twrap" style="margin-top:14px">
+    <table class="rtbl"><thead><tr><th>Parameter</th><th>Value</th><th>Unit</th></tr></thead>
+    <tbody>
+      <tr><td class="tl">Heat Duty Q</td><td class="tc">${(t.Q/1000).toFixed(3)}</td><td class="td">kW</td></tr>
+      <tr><td class="tl">LMTD (counter-current)</td><td class="tc">${t.LMTD.toFixed(3)}</td><td class="td">°C</td></tr>
+      <tr><td class="tl">F correction factor</td><td class="tgo">${t.F.toFixed(4)}</td><td class="td">—</td></tr>
+      <tr><td class="tl">R = (Thi−Tho)/(Tco−Tci)</td><td class="tc">${t.R.toFixed(3)}</td><td class="td">—</td></tr>
+      <tr><td class="tl">S = (Tco−Tci)/(Thi−Tci)</td><td class="tc">${t.S.toFixed(3)}</td><td class="td">—</td></tr>
+      <tr><td class="tl">Required Area (A_req)</td><td class="${ok?'tg':'tr'}">${t.A_req.toFixed(3)}</td><td class="td">m²</td></tr>
+      <tr><td class="tl">Actual Area (A_actual)</td><td class="tg">${t.A_actual.toFixed(3)}</td><td class="td">m²</td></tr>
+      <tr><td class="tl">Cold outlet temperature</td><td class="tc">${t.Tco.toFixed(2)}</td><td class="td">°C</td></tr>
+    </tbody></table>
+  </div>`;
+}
+
+function safeTempChart(res, attempt){
+  attempt = attempt||0;
+  const tab = document.getElementById('tab-thermal');
+  const c = document.getElementById('cTemp');
+  if(!tab||!c){if(attempt<10)setTimeout(()=>safeTempChart(res,attempt+1),200);return;}
+  const w = c.offsetWidth||c.parentElement?.offsetWidth||tab.offsetWidth;
+  if(w<20){if(attempt<15)setTimeout(()=>safeTempChart(res,attempt+1),150);return;}
+  drawTempChart(res);
+}
+
+function drawTempChart(res){
+  const p=res.p;
+  const Thi=p.Thi||150,Tho=p.Tho||100,Tci=p.Tci||30;
+  const Q=p.mo_s*p.Cp_s*(Thi-Tho);
+  const Tco=Tci+Q/(p.mo_t*p.Cp_t);
+  const profile=[];
+  for(let i=0;i<=10;i++){const f=i/10;profile.push({x:f*p.L,Th:Thi-f*(Thi-Tho),Tc:Tci+f*(Tco-Tci)});}
+  function doDraw(){
+    const c=document.getElementById('cTemp');if(!c)return false;
+    const wrap=c.closest('.chart-wrap')||c.parentElement;
+    // Force show to measure width
+    const tpanel=document.getElementById('tab-thermal');
+    const prevDisplay=tpanel?tpanel.style.display:'';
+    if(tpanel&&prevDisplay==='none')tpanel.style.display='block';
+    const w=wrap?wrap.offsetWidth||wrap.getBoundingClientRect().width:0;
+    if(tpanel&&prevDisplay==='none')tpanel.style.display=prevDisplay;
+    const finalW=w>30?w:700; // fallback to 700 if still 0
+    c.width=Math.round(finalW);c.height=220;
+    const W=c.width,H=220,pd=55;
+    const ctx=c.getContext('2d');ctx.clearRect(0,0,W,H);
+    const allT=[...profile.map(x=>x.Th),...profile.map(x=>x.Tc)];
+    const Tmin=Math.min(...allT)-8,Tmax=Math.max(...allT)+8;
+    const isLight=document.body.classList.contains('light');
+    const gc=isLight?'rgba(0,0,0,.06)':'rgba(37,58,87,.5)';
+    const lc=isLight?'#636c76':'#3d5470';
+    for(let i=0;i<=4;i++){
+      const y=H-pd-(H-pd*2)*i/4;
+      ctx.strokeStyle=gc;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pd,y);ctx.lineTo(W-10,y);ctx.stroke();
+      ctx.fillStyle=lc;ctx.font='9px Fira Code';ctx.textAlign='right';
+      ctx.fillText((Tmin+(Tmax-Tmin)*i/4).toFixed(0)+'\u00b0C',pd-5,y+4);
+    }
+    profile.filter((_,i)=>i%2===0).forEach(pt=>{
+      const x=pd+(pt.x/p.L)*(W-pd-10);
+      ctx.fillStyle=lc;ctx.font='9px Fira Code';ctx.textAlign='center';ctx.fillText(pt.x.toFixed(1)+'m',x,H-5);
+    });
+    const hg=ctx.createLinearGradient(pd,0,W-10,0);
+    hg.addColorStop(0,'#ef5350');hg.addColorStop(1,'#ff8c42');
+    ctx.beginPath();ctx.strokeStyle=hg;ctx.lineWidth=2.5;
+    profile.forEach((pt,i)=>{
+      const x=pd+(pt.x/p.L)*(W-pd-10),y=(H-pd)-(pt.Th-Tmin)/(Tmax-Tmin)*(H-pd*2);
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    });ctx.stroke();
+    const cg2=ctx.createLinearGradient(pd,0,W-10,0);
+    cg2.addColorStop(0,'#00e5ff');cg2.addColorStop(1,'#4d8ef0');
+    ctx.beginPath();ctx.strokeStyle=cg2;ctx.lineWidth=2.5;
+    profile.forEach((pt,i)=>{
+      const x=pd+(pt.x/p.L)*(W-pd-10),y=(H-pd)-(pt.Tc-Tmin)/(Tmax-Tmin)*(H-pd*2);
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    });ctx.stroke();
+    [[profile[0].Th,'#ef5350',pd],[profile[0].Tc,'#00e5ff',pd],
+     [profile[10].Th,'#ff8c42',W-10],[profile[10].Tc,'#4d8ef0',W-10]
+    ].forEach(([T,col,x])=>{
+      const y=(H-pd)-(T-Tmin)/(Tmax-Tmin)*(H-pd*2);
+      ctx.beginPath();ctx.arc(x,y,5,0,2*Math.PI);
+      ctx.fillStyle=col;ctx.fill();
+      ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=1.5;ctx.stroke();
+    });
+    ctx.fillStyle='#ef5350';ctx.fillRect(W-140,10,20,3);
+    ctx.fillStyle=lc;ctx.font='9px Fira Code';ctx.textAlign='left';
+    ctx.fillText('Hot: '+Thi+'\u2192'+Tho.toFixed(0)+'\u00b0C',W-116,14);
+    ctx.fillStyle='#00e5ff';ctx.fillRect(W-140,22,20,3);
+    ctx.fillStyle=lc;
+    ctx.fillText('Cold: '+Tci+'\u2192'+Tco.toFixed(1)+'\u00b0C',W-116,26);
+    const lmtd=Math.abs(((Thi-Tco)-(Tho-Tci))/Math.log(Math.abs((Thi-Tco)/(Tho-Tci+0.001))));
+    ctx.fillStyle=lc;ctx.font='8px Fira Code';ctx.textAlign='center';
+    ctx.fillText('LMTD='+lmtd.toFixed(2)+'\u00b0C  Q='+(Q/1000).toFixed(2)+'kW  Tco='+Tco.toFixed(1)+'\u00b0C',W/2,H-1);
+    return true;
+  }
+  if(!doDraw())setTimeout(doDraw,500);
+}
+
+/* ════════════════════════════════════════
+   PERSISTENT INPUT STORAGE
+   Every input & unit-selector is saved to localStorage on change.
+   On page load the saved values are restored BEFORE any preset runs,
+   so nothing overwrites what the user typed.
+════════════════════════════════════════ */
+const STHE_STORE_KEY = 'sthe_inputs_v1';
+
+// All input IDs (numeric fields + unit selectors + dropdowns)
+const ALL_INPUT_IDS = [
+  'Ds','Do','Di','PT','B','L','nt','np','layout',
+  'Dotl','Bc','nb','Nss',
+  'mo_s','rho_s','mu_s','Cp_s','Pr_s',
+  'mo_t','rho_t','mu_t','Cp_t','Pr_t',
+  'Rfo','Rfi','Thi','Tho','Tci','Nsp',
+  // unit selectors
+  'usel-Ds','usel-Do','usel-Di','usel-PT','usel-B','usel-L','usel-Dotl',
+  'usel-mo_s','usel-rho_s','usel-mu_s','usel-Cp_s',
+  'usel-mo_t','usel-rho_t','usel-mu_t','usel-Cp_t',
+  'usel-Rfo','usel-Rfi','usel-Thi','usel-Tho','usel-Tci'
+];
+
+function saveInputs(){
+  const data={};
+  ALL_INPUT_IDS.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) data[id]=el.value;
+  });
+  data['__prevUnit']=JSON.stringify(prevUnit);
+  data['__unitSys']=unitSys;
+  data['__activeMethod']=activeMethod;
+  // Also persist per-method snapshots so they survive page reload
+  data['__methodSnapshots']=JSON.stringify(methodSnapshots);
+  try{ localStorage.setItem(STHE_STORE_KEY, JSON.stringify(data)); }catch(e){}
+}
+
+function restoreInputs(){
+  let data;
+  try{ data=JSON.parse(localStorage.getItem(STHE_STORE_KEY)||'null'); }catch(e){ data=null; }
+  if(!data) return false;
+
+  // Restore unit selectors FIRST so prevUnit can be rebuilt correctly
+  ALL_INPUT_IDS.filter(id=>id.startsWith('usel-')).forEach(id=>{
+    const el=document.getElementById(id);
+    if(el && data[id]!=null) el.value=data[id];
+  });
+
+  // Restore prevUnit map
+  if(data['__prevUnit']){
+    try{
+      const saved=JSON.parse(data['__prevUnit']);
+      Object.keys(saved).forEach(k=>{ prevUnit[k]=saved[k]; });
+    }catch(e){}
+  }
+
+  // Restore numeric / text inputs
+  ALL_INPUT_IDS.filter(id=>!id.startsWith('usel-')).forEach(id=>{
+    const el=document.getElementById(id);
+    if(el && data[id]!=null) el.value=data[id];
+  });
+
+  // Restore unit system toggle (visual only, no re-conversion since values are already saved correctly)
+  if(data['__unitSys'] && data['__unitSys']!==unitSys){
+    unitSys=data['__unitSys'];
+    const u=unitSys;
+    document.getElementById('usi').className='unit-btn'+(u==='si'?' active':'');
+    document.getElementById('uimp').className='unit-btn'+(u==='imperial'?' active':'');
+    document.getElementById('unit-lbl')&&(document.getElementById('unit-lbl').textContent=u==='si'?'SI':'British');
+  }
+  return true;
+}
+
+// Attach save listeners to every input and unit selector
+function attachSaveListeners(){
+  ALL_INPUT_IDS.forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el) return;
+    const handler = () => {
+      // Keep the live snapshot for the active method up to date
+      if(activeMethod) methodSnapshots[activeMethod] = _snapshotInputs();
+      saveInputs();
+    };
+    el.addEventListener('change', handler);
+    el.addEventListener('input',  handler);
+  });
+}
+
+// Override loadPreset so loading a preset also auto-saves,
+// and "Custom" preset skips overwriting (already handled, just save state)
+const _origLoadPreset = loadPreset;
+function loadPreset(key){
+  _origLoadPreset.call(this, key);
+  // Reset prevUnit when a preset is loaded so gSI treats all values as SI
+  if(key !== 'custom'){
+    ALL_INPUT_IDS.filter(id=>!id.startsWith('usel-')).forEach(id=>{ delete prevUnit[id]; });
+    // Reset all unit selectors back to SI base
+    ALL_INPUT_IDS.filter(id=>id.startsWith('usel-')).forEach(id=>{
+      const el=document.getElementById(id);
+      if(el){ el.selectedIndex=0; }
+    });
+    unitSys='si';
+    document.getElementById('usi').className='unit-btn active';
+    document.getElementById('uimp').className='unit-btn';
+    document.getElementById('unit-lbl')&&(document.getElementById('unit-lbl').textContent='SI');
+  }
+  saveInputs();
+}
+
+// Boot: restore saved inputs + per-method snapshots, then attach listeners
+(function boot(){
+  // Restore methodSnapshots from localStorage before restoreInputs runs
+  try{
+    const raw = JSON.parse(localStorage.getItem(STHE_STORE_KEY)||'null');
+    if(raw && raw['__methodSnapshots']){
+      const saved = JSON.parse(raw['__methodSnapshots']);
+      if(saved.kern)     methodSnapshots.kern     = saved.kern;
+      if(saved.delaware) methodSnapshots.delaware = saved.delaware;
+    }
+    if(raw && raw['__activeMethod']) activeMethod = raw['__activeMethod'];
+  }catch(e){}
+  restoreInputs();
+  attachSaveListeners();
+})();
+
+</script>
+</body>
+</html>
